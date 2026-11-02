@@ -16,11 +16,12 @@
 
   async function api(action,body,auth=false){const response=await fetch(`${endpoint}?action=${encodeURIComponent(action)}`,{method:body?'POST':'GET',headers:{...(body?{'Content-Type':'application/json'}:{}),...(auth&&token()?{Authorization:`Bearer ${token()}`}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok)throw Error(data.message||'Archive service is not configured yet.');return data;}
 
-  async function seeds(){return (await (await fetch('/data/archive-items.json')).json()).items.filter(i=>i.status==='published');}
+  async function seeds(){return (await (await fetch('/data/archive-items.json?v=20261102-manuscript')).json()).items.filter(i=>i.status==='published');}
 
   async function list(owner=false){if(sandbox&&owner)return store('items','readonly',s=>s.getAll());const data=await api(owner?'manage':'list',null,owner);if(!Array.isArray(data.items))throw Error('Archive response was incomplete.');return data.items;}
 
-  async function publicItems(){const base=await seeds();try{const live=await list();publicError=null;const byId=new Map(base.map(i=>[i.id,i]));live.forEach(i=>byId.set(i.id,i));return [...byId.values()];}catch(cause){publicError=cause;return base;}}
+  // Keep this supplied manuscript canonical if the online archive still holds its older statement copy.
+  async function publicItems(){const base=await seeds();try{const live=await list();publicError=null;const byId=new Map(base.map(i=>[i.id,i]));live.forEach(i=>{if(i.id!=='TX-001'||byId.get(i.id)?.readerWork!=='/data/to-die-in-july.json')byId.set(i.id,i);});return [...byId.values()];}catch(cause){publicError=cause;return base;}}
 
   async function media(item,index,thumbnail=false){const file=item.media?.[index];if(!file)return '';if(file.localKey){if(!sandbox)throw Error('Private preview only.');const blob=await store('files','readonly',s=>s.get(thumbnail&&file.thumbnailKey?file.thumbnailKey:file.localKey));return blob?URL.createObjectURL(blob):'';}if(file.src)return file.src;return remoteMedia(item,index,thumbnail);}
 
