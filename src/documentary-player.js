@@ -4,6 +4,19 @@
   const mount = document.querySelector('[data-documentary-player]');
   if (!mount) return;
   const player = mount.querySelector('video');
+  const monologue = document.querySelector('#mini-doc-2 iframe');
+  if (monologue) {
+    const source = new URL(monologue.src);
+    function switchFilm() {
+      if (!['#mini-doc-1', '#mini-doc-2'].includes(location.hash)) return;
+      const featured = location.hash === '#mini-doc-2';
+      if (featured) player.pause();
+      source.searchParams.set('autoplay', String(featured));
+      source.searchParams.set('preload', String(featured));
+      if (monologue.src !== source.href) monologue.src = source.href;
+    }
+    window.addEventListener('hashchange', switchFilm);
+  }
   const play = mount.querySelector('[data-film-play]');
   const retry = mount.querySelector('[data-film-retry]');
   const quality = mount.querySelector('[data-film-quality]');

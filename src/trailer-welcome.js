@@ -12,7 +12,7 @@
   const help = document.getElementById('trailer-help');
   if (![play, skip, back, poster, host, status, help].every(Boolean)) return;
 
-  const sessionKey = 'ihocaihag.trailer.b7f61780.seen';
+  const sessionKey = 'ihocaihag.trailer.1e2d5630.seen';
   const historyKey = 'ihocaihagTrailerWelcome';
   const initialStatus = status.textContent;
   let chosen = false;
@@ -115,34 +115,32 @@
     play.disabled = true;
     const player = document.createElement('iframe');
     frame = player;
-    player.title = 'IHOCAIHAG documentary trailer';
-    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.title = 'Mini Doc 2: Psychosis Loops — Opening Monologue';
+    player.loading = 'lazy';
+    player.allow = 'accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
     player.allowFullscreen = true;
     player.referrerPolicy = 'strict-origin-when-cross-origin';
     player.addEventListener('error', () => {
       if (frame !== player || !dialog.open) return;
       clearTimeout(timer);
-      status.textContent = 'The trailer could not load here. Open it in a new tab, or skip to the desk.';
+      status.textContent = 'The monologue could not load here. Open it in a new tab, or skip to the desk.';
       help.hidden = false;
     });
-    // This deliberate Play click requests playback with sound. The browser may
-    // still require its own Play or Unmute gesture; no restrictions are bypassed.
-    // No player loads while reading the disclaimer or thumbnail screen.
-    // Supported options: https://bunny.net/docs/stream/embedding
-    player.src = 'https://player.mediadelivery.net/embed/766115/b7f61780-50c3-473c-8186-ba556a2b981a?autoplay=true&muted=false&preload=true&playsinline=true';
+    // Load the muted Bunny player only after the visitor chooses Play.
+    player.src = 'https://player.mediadelivery.net/embed/766115/1e2d5630-c376-40b0-9d3d-a02335845ae9?autoplay=true&loop=false&muted=true&preload=true&responsive=true';
     poster.hidden = true;
     host.hidden = false;
     host.replaceChildren(player);
     dialog.classList.add('is-playing');
     play.hidden = true;
     help.hidden = false;
-    status.textContent = 'Loading trailer. If paused, press Play in the player. If muted, use its Unmute control. You can skip at any time.';
+    status.textContent = 'Use the player’s volume control to hear the monologue.';
     skip.focus({ preventScroll: true });
     // A cross-origin iframe load event cannot confirm that video is playable.
     // Keep the direct player link and Skip available even when loading fails.
     timer = setTimeout(() => {
       if (frame === player && dialog.open) {
-        status.textContent = 'If the trailer has not started, press Play in the player or open it in a new tab. If muted, use Unmute. You can skip to the desk.';
+        status.textContent = 'If playback is paused, press Play. Unmute for sound.';
       }
     }, 12000);
   });

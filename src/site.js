@@ -290,7 +290,7 @@
 
   function renderMediaEmbed(media = {}) {
     const title = media.title || "Embedded media";
-    if (media.type === "youtube") {
+    if (media.type === "youtube" || media.type === "bunny") {
       if (!media.src) return "";
       return `
         <div class="media-embed media-embed-youtube">
@@ -298,7 +298,7 @@
             src="${attr(media.src)}"
             title="${attr(title)}"
             loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen${media.type === 'youtube' ? '; clipboard-write; web-share' : ''}"
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
           ></iframe>
@@ -1014,14 +1014,40 @@
     `;
   }
 
+  function monologueEmbed(embed) {
+    if (location.hash !== "#mini-doc-1") return embed;
+    // Direct links to the first film should not start a second stream.
+    const url = new URL(embed.src);
+    url.searchParams.set("autoplay", "false");
+    url.searchParams.set("preload", "false");
+    return { ...embed, src: url.href };
+  }
+
   function renderDocumentary() {
     const page = content.documentaryContent || {};
     const miniDoc = page.miniDoc1 || {};
+    const feature = page.miniDoc2;
+    const featuredEmbed = feature?.embed && monologueEmbed(feature.embed);
     return `
       ${renderHero(page.hero)}
+      ${featuredEmbed ? `
+        <section class="section compact" id="mini-doc-2" aria-labelledby="monologue-title">
+          <div class="container">
+            <span class="status">Featured · Mini Doc 2</span>
+            <h2 id="monologue-title">${esc(feature.title)} — Opening monologue</h2>
+            ${renderMediaEmbed(featuredEmbed)}
+            <p class="section-copy">Unmute for sound. <a href="${attr(feature.directUrl)}" target="_blank" rel="noopener noreferrer">Open in Bunny ↗</a></p>
+            <div class="cta-row">
+              ${button("Watch Mini Doc 1", "#mini-doc-1")}
+              ${button("Documentary trailer", "https://player.mediadelivery.net/play/766115/b7f61780-50c3-473c-8186-ba556a2b981a")}
+            </div>
+          </div>
+        </section>
+      ` : ""}
       ${miniDoc.embed ? `
         <section class="section compact" id="mini-doc-1" aria-label="${attr(miniDoc.title || "Mini Doc 1")}">
           <div class="container">
+            <h2>${esc(miniDoc.title)}</h2>
             <div data-documentary-player aria-label="Mini Doc 1: The Ride to Die">
               <style>[data-documentary-player] [hidden]{display:none!important}[data-documentary-player] select{min-height:44px;padding:8px;background:#18110e;color:#f4eadc;border:1px solid #775342;border-radius:4px;font:inherit}[data-documentary-player] :focus-visible{outline:3px solid #f4d58c;outline-offset:3px}</style>
               <video controls playsinline preload="metadata" crossorigin="anonymous" aria-label="Mini Doc 1: The Ride to Die" style="display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid #44352b;border-radius:8px"></video>

@@ -6,7 +6,7 @@
   // Corners are clockwise from top left, measured on archive-room-v2.webp.
   const layout = window.IHOCAIHAG_ROOM_LAYOUT;
   const devices = layout?.devices || [
-    { id: 'tv', name: 'The TV', size: [360,180], points: [[42.4,12.4],[66.7,12.4],[66.7,28.3],[42.4,28.3]], initial: 'bunny-c472e350-95c4-4137-be1e-0bba37cf5ead', locked: true },
+    { id: 'tv', name: 'The TV', size: [360,180], points: [[42.4,12.4],[66.7,12.4],[66.7,28.3],[42.4,28.3]], initial: 'bunny-1e2d5630-c376-40b0-9d3d-a02335845ae9', locked: true },
     { id: 'tablet', name: 'The iPad', size: [320,220], points: [[32.2,72.8],[49.6,72.0],[51.2,87.4],[33.3,89.0]], initial: 'og-baby-scum-track', music: true },
     { id: 'laptop', name: 'The laptop', size: [320,180], points: [[55.0,69.0],[75.6,68.9],[76.3,86.0],[54.9,86.1]], initial: 'psychosislolololopsmusicvid' },
     { id: 'phone', name: 'The phone', size: [120,240], points: [[85.5,75.2],[90.6,75.7],[89.9,90.6],[84.7,89.9]], initial: 'bunny-c472e350-95c4-4137-be1e-0bba37cf5ead' }
@@ -203,7 +203,7 @@
   document.querySelectorAll('[data-browse]').forEach((button)=>button.addEventListener('click',()=>openRoom(null,button)));
   $('archiveSearch').addEventListener('input',renderLibrary);$('collectionFilter').addEventListener('change',renderLibrary);
   new ResizeObserver(placeDevices).observe(scene);
-  fetch('/room/videos.json?v=20261022-archive-fix').then((response)=>{if(!response.ok)throw new Error('Archive unavailable');return response.json();}).then((data)=>{
+  fetch('/room/videos.json?v=20261217-md2').then((response)=>{if(!response.ok)throw new Error('Archive unavailable');return response.json();}).then((data)=>{
     const ids=new Set();
     videos=(Array.isArray(data.videos)?data.videos:[]).filter((v)=>(!layout?.collections||layout.collections.includes(v.collection))&&v.id&&v.title&&mediaURL(v.src)&&!ids.has(v.id)&&ids.add(v.id)).map((v)=>({...v,src:mediaURL(v.src),poster:mediaURL(v.poster),preview:mediaURL(v.preview),collection:v.collection||'Archive',description:v.description||''}));
     $('collectionNote').textContent=layout?`${videos.length} videos · music on the iPad · films on the laptop`:data.collectionNote||`${videos.length} videos in the archive`;

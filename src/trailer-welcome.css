@@ -1,5 +1,5 @@
 #trailer-welcome {
-  width: min(920px, calc(100% - 24px));
+  width: min(1120px, calc(100% - 24px));
   max-width: none;
   max-height: calc(100dvh - 24px);
   margin: auto;
@@ -16,14 +16,14 @@
 #trailer-welcome::backdrop { background: #070504ed; }
 #trailer-welcome .trailer-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(270px, 1fr);
   align-items: center;
   gap: 32px;
 }
 #trailer-welcome .trailer-media {
   position: relative;
-  width: min(100%, calc((100dvh - 80px) * .5625));
-  aspect-ratio: 9 / 16;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   justify-self: center;
   background: #000;
   border: 1px solid #6d5034;
@@ -77,12 +77,10 @@
 @media (max-width: 700px) {
   #trailer-welcome { padding: 18px; }
   #trailer-welcome .trailer-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  #trailer-welcome .trailer-media { width: min(100%, 27dvh, 248px); }
   #trailer-welcome .trailer-kicker { margin: 0; font-size: 13px; }
   #trailer-title { margin: 6px 0 8px; font-size: 32px; }
   #trailer-welcome .trailer-copy > p { margin: 8px 0; font-size: 15px; line-height: 1.5; }
-  #trailer-welcome .trailer-actions { grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 10px; }
-  #trailer-welcome.is-playing .trailer-actions { grid-template-columns: 1fr; }
+  #trailer-welcome .trailer-actions { grid-template-columns: 1fr; gap: 10px; margin: 14px 0 10px; }
   #trailer-play, #trailer-skip { min-height: 52px; padding: 10px; font-size: 17px; }
   #trailer-status, #trailer-help { font-size: 13px !important; }
 }

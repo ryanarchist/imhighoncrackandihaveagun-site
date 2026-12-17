@@ -2,6 +2,15 @@
   "collectionNote": "A curated public video selection from the larger IHOCAIHAG archive.",
   "videos": [
     {
+      "id": "bunny-1e2d5630-c376-40b0-9d3d-a02335845ae9",
+      "title": "Mini Doc 2: Psychosis Loops — Opening Monologue",
+      "collection": "Video archive",
+      "description": "The opening monologue from Psychosis Loops.",
+      "src": "https://vz-538bd59b-9c9.b-cdn.net/1e2d5630-c376-40b0-9d3d-a02335845ae9/playlist.m3u8",
+      "type": "application/x-mpegURL",
+      "poster": "https://vz-538bd59b-9c9.b-cdn.net/1e2d5630-c376-40b0-9d3d-a02335845ae9/thumbnail.jpg"
+    },
+    {
       "id": "og-baby-scum-track",
       "title": "OG Baby Scum Track",
       "collection": "Music videos",

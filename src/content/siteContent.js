@@ -1403,7 +1403,8 @@
         body: "This is not the filmed version of the book. It is the part of the project that can only exist through footage.",
         smallNote: "Six years of cameras already rolling inside active addiction.",
         actions: [
-          { label: "Mini Doc 1: The Ride to Die", href: "#mini-doc-1", primary: true },
+          { label: "Mini Doc 2: Opening monologue", href: "#mini-doc-2", primary: true },
+          { label: "Mini Doc 1: The Ride to Die", href: "#mini-doc-1" },
           { label: "Enter Ryans Room", href: "/room/" },
           { label: "Open The Book", href: "/book/" }
         ],
@@ -1412,6 +1413,15 @@
         imageFit: "contain",
         backgroundPosition: "right center",
         mobileBackgroundPosition: "center top"
+      },
+      miniDoc2: {
+        title: "Psychosis Loops",
+        embed: {
+          type: "bunny",
+          src: "https://player.mediadelivery.net/embed/766115/1e2d5630-c376-40b0-9d3d-a02335845ae9?autoplay=true&loop=false&muted=true&preload=true&responsive=true",
+          title: "Mini Doc 2: Psychosis Loops — Opening Monologue"
+        },
+        directUrl: "https://player.mediadelivery.net/play/766115/1e2d5630-c376-40b0-9d3d-a02335845ae9"
       },
       miniDoc1: {
         title: "Mini Doc 1: The Ride to Die",
@@ -1578,9 +1588,9 @@
     }
   };
   const c=window.IHOCAIHAGSiteContent;
-  Object.assign(c.aboutContent.hero,{body:"A book, documentary and soundtrack built from six years inside addiction, grief and survival. The archive holds the experiences behind them. Start with a film, then follow what catches you.",ctaPrimaryLabel:"Start watching",ctaPrimaryHref:"/watch/#mini-doc-1",ctaSecondaryLabel:"Explore the room",ctaSecondaryHref:"/desk/"});
+  Object.assign(c.aboutContent.hero,{body:"A book, documentary and soundtrack built from six years inside addiction, grief and survival. The archive holds the experiences behind them. Start with a film, then follow what catches you.",ctaPrimaryLabel:"Start watching",ctaPrimaryHref:"/watch/#mini-doc-2",ctaSecondaryLabel:"Explore the room",ctaSecondaryHref:"/desk/"});
   Object.assign(c.bookContent.hero,{body:"A documentary memoir still being written. Ryan is in the final quarter of the writing process; no release date is announced.",smallNote:"Preorder: the first 50 hardcover copies are signed and numbered.",ctaPrimaryLabel:"Read the draft sample",ctaPrimaryHref:"#read-sample",ctaSecondaryLabel:"Preorder details",ctaSecondaryHref:"/store/#hardcover"});
-  Object.assign(c.documentaryContent.hero,{body:"Watch Mini Doc 1: The Ride to Die now. It is a standalone film, separate from the full documentary currently in production.",smallNote:"Full documentary: release date not yet announced."});
+  Object.assign(c.documentaryContent.hero,{body:"Watch the opening monologue from Psychosis Loops or the full first mini doc, The Ride to Die.",smallNote:"Full documentary: release date not yet announced."});
   Object.assign(c.soundtrackContent.hero,{body:"Start with three tracks chosen by Ryan, then explore how the soundtrack grew from the project.",ctaPrimaryLabel:"Choose a track",ctaPrimaryHref:"#listen-now",ctaSecondaryLabel:"Search Apple Music",ctaSecondaryHref:"https://music.apple.com/search?term=IHOCAIHAG"});
   c.trapPassContent.tiers.find(t=>t.id==='cash-for-trash').description="Monthly digital membership with unique video clips delivered each month from Ryan’s video archive.";
   c.trapPassContent.tiers.find(t=>t.id==='cash-for-trash').benefits=["Paid digital Trap Pass","Monthly archive video clips","Keep your existing holder identity"];
