@@ -1416,7 +1416,7 @@
       },
       miniDoc2: {
         title: "Psychosis Loops",
-        status: "Out now · Mini Doc 2",
+        status: "Out now · Mini Doc 2 · 25 min",
         summary: "The sky. The state. The machine. Three loops. Their threads weave through, and cross, dozens of others. But they all come back together and converge on the day: January 22, 2026.",
         embed: {
           type: "youtube",
@@ -1627,7 +1627,7 @@
     headline:"See the full documentary first",
     body:"The complete, uncut cut of IM HIGH ON CRACK AND I HAVE A GUN screens first, before public release, for two groups:",
     groups:["Every paid Trap Pass holder: Cash For Trash or Handy Sass.","The first 50 Raw Documentary First-Day Access buyers ($9.99). No Trap Pass needed."],
-    note:"Release date not yet announced. Access details go to the email on your pass or order before premiere night. Mini Doc 1 and Mini Doc 2 are separate films and stay free to watch.",
+    note:"Release date not yet announced. How premiere access reaches you will be announced before premiere night. Mini Doc 1 and Mini Doc 2 are separate films and stay free to watch.",
     actions:[{label:"Get a paid Trap Pass",href:"#pass-tiers",primary:true},{label:"Reserve a First-Day seat · $9.99",href:"/store/#raw-doc"},{label:"Watch Mini Doc 2",href:"/watch/#mini-doc-2"}]
   };
 

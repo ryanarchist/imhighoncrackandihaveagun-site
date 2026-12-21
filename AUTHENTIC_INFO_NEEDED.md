@@ -76,10 +76,10 @@ Use this list for anything that should come from Ryan or verified project record
 - Final support/resource links beyond SAMHSA if desired.
   - Staged on `launch/mini-doc-2` (2026-12-21), awaiting Ryan's approval: "988 Suicide & Crisis Lifeline (US): call or text 988, or chat at 988lifeline.org" added beside SAMHSA in the footer, About, entrance warning and Watch content note.
 - Mini Doc 2 launch (staged, not live), awaiting Ryan's approval:
-  - Premiere-night terms on `/trap-pass/#premiere`: paid Trap Pass holders plus the first 50 First-Day Access buyers. No remaining-count shown, because the 50 cap is not enforced server-side. How access details reach holders and buyers is not built yet.
-  - YouTube chapter timestamps for T5bx5bnpwPw are not on the site.
+  - Premiere-night terms on `/trap-pass/#premiere`: paid Trap Pass holders plus the first 50 First-Day Access buyers. No remaining-count shown, because the 50 cap is not enforced server-side. How access details reach holders and buyers is not built yet; the page says delivery "will be announced before premiere night".
+  - YouTube T5bx5bnpwPw checked 2026-12-21: public, embeddable, not age-restricted, 25:14 long, no chapter timestamps in its description, so none on the site. Embed play/pause confirmed from the production origin.
   - Share image `assets/trap-house/mini-doc-2-psychosis-loops-share.jpg` (MD2 thumbnail v02).
-  - Discord package files still list `ihocaihag2`; not changed.
+  - Discord package text files updated to `imhighoncrackandihaveagun2` (text only; setup scripts not run).
 - Age gate choice and exact wording.
 - Privacy policy, terms, cookie/email storage wording, and checkout policy.
 - Image clearance for child photos, family photos, identifiable people, weapons, drugs, money, and platform-sensitive content.
