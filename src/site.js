@@ -714,6 +714,21 @@
     return `<a class="${attr(className)}" href="#claim" aria-label="${attr(label)}">${children}</a>`;
   }
 
+  function renderPremiere(premiere) {
+    if (!premiere) return "";
+    return `
+      <section class="section compact" id="premiere" aria-labelledby="premiere-title">
+        <div class="container panel">
+          <span class="status">${esc(premiere.eyebrow)}</span>
+          <h2 id="premiere-title">${esc(premiere.headline)}</h2>
+          <p class="section-copy">${esc(premiere.body)}</p>
+          <ul class="benefit-list">${(premiere.groups || []).map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
+          <p class="small-note">${esc(premiere.note)}</p>
+          <div class="cta-row">${(premiere.actions || []).map((a) => button(a.label, a.href, a.primary)).join("")}</div>
+        </div>
+      </section>`;
+  }
+
   function renderTrapPass() {
     const page = content.trapPassContent || {};
     const wave = page.waveTwo || {};
@@ -722,7 +737,7 @@
       || Boolean(window.TrapHouse?.config?.claims?.publicFreeClaimsEnabled)
       || Boolean(window.TrapHouse?.config?.recovery?.emailProviderConfigured);
     return `
-      <section class="visitor-intro"><h2>Your pass. Your place in the story.</h2><p>A Trap Pass gives you a permanent holder identity and a wallet of collectible releases. Claim the current free release, or open your existing wallet. Use the same email to keep your number and earlier passes.</p><p>Free: holder identity and collectible. Cash For Trash: monthly paid archive clips. Handy Sass: physical pass, lifetime paid status and monthly clips.</p><div class="visitor-actions"><a href="#claim">Claim a free pass</a><a href="/my-pass/">Open my wallet</a><a href="#pass-tiers">Compare tiers</a></div></section><section class="pass-drop" aria-labelledby="pass-drop-title">
+      <section class="visitor-intro"><h2>Your pass. Your place in the story.</h2><p>A Trap Pass gives you a permanent holder identity and a wallet of collectible releases. Claim the current free release, or open your existing wallet. Use the same email to keep your number and earlier passes.</p><p>Free: holder identity and collectible. Cash For Trash: monthly paid archive clips. Handy Sass: physical pass, lifetime paid status and monthly clips.</p><div class="visitor-actions"><a href="#claim">Claim a free pass</a><a href="/my-pass/">Open my wallet</a><a href="#pass-tiers">Compare tiers</a></div></section>${renderPremiere(page.premiere)}<section class="pass-drop" aria-labelledby="pass-drop-title">
         <div class="container pass-drop-layout">
           <div class="pass-drop-copy">
             <span class="pass-drop-stamp">${esc(wave.eyebrow)}</span>
@@ -1015,7 +1030,8 @@
   }
 
   function monologueEmbed(embed) {
-    if (location.hash !== "#mini-doc-1") return embed;
+    // YouTube never autoplays here; only the Bunny player carries autoplay params.
+    if (embed.type !== "bunny" || location.hash !== "#mini-doc-1") return embed;
     // Direct links to the first film should not start a second stream.
     const url = new URL(embed.src);
     url.searchParams.set("autoplay", "false");
@@ -1033,14 +1049,28 @@
       ${featuredEmbed ? `
         <section class="section compact" id="mini-doc-2" aria-labelledby="monologue-title">
           <div class="container">
-            <span class="status">Featured · Mini Doc 2</span>
-            <h2 id="monologue-title">${esc(feature.title)} — Opening monologue</h2>
+            <span class="status">${esc(feature.status || "Featured · Mini Doc 2")}</span>
+            <h2 id="monologue-title">Mini Doc 2: ${esc(feature.title)}</h2>
+            ${feature.summary ? `<p class="section-copy">${esc(feature.summary)}</p>` : ""}
             ${renderMediaEmbed(featuredEmbed)}
-            <p class="section-copy">Unmute for sound. <a href="${attr(feature.directUrl)}" target="_blank" rel="noopener noreferrer">Open in Bunny ↗</a></p>
+            ${feature.contentNote ? `<p class="small-note">${esc(feature.contentNote)} Need support now? ${esc(content.footerContent?.supportLabel || "")}</p>` : ""}
+            <p class="section-copy"><a href="${attr(feature.directUrl)}" target="_blank" rel="noopener noreferrer">${esc(feature.directLabel || "Open the film ↗")}</a>${feature.openingMonologue ? ` · <a href="${attr(feature.openingMonologue.href)}" target="_blank" rel="noopener noreferrer">${esc(feature.openingMonologue.label)}</a>` : ""}</p>
             <div class="cta-row">
+              ${button("Follow the threads to January 22", "/map/january-22/", true)}
+              ${button("Reserve the uncensored premiere", "/trap-pass/#premiere")}
               ${button("Watch Mini Doc 1", "#mini-doc-1")}
               ${button("Documentary trailer", "https://player.mediadelivery.net/play/766115/b7f61780-50c3-473c-8186-ba556a2b981a")}
             </div>
+          </div>
+        </section>
+      ` : ""}
+      ${feature?.nextUp ? `
+        <section class="section compact" id="mini-doc-3" aria-labelledby="mini-doc-3-title">
+          <div class="container panel">
+            <span class="status">${esc(feature.nextUp.eyebrow)}</span>
+            <h2 id="mini-doc-3-title">${esc(feature.nextUp.title)}: ${esc(feature.nextUp.subtitle)}</h2>
+            <p class="section-copy">${esc(feature.nextUp.body)}</p>
+            <div class="cta-row">${button(feature.nextUp.ctaLabel, feature.nextUp.ctaHref)}</div>
           </div>
         </section>
       ` : ""}

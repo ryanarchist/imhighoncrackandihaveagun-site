@@ -19,7 +19,7 @@
   const whyTitleExists = "IM HIGH ON CRACK AND I HAVE A GUN is not a slogan, a threat, a flex, or an invitation to imitate anything inside this project. It is an alarm bell. A title pulled from the kind of reality most people would rather look away from, attached to a project built to make them look anyway. The words are supposed to stop you for a second. What comes after them is the reason the project exists: six years of evidence showing how a person can collapse in plain sight, what addiction actually does to a life, and what that collapse can reveal about the world surrounding it.";
   const disclaimer = "DISCLAIMER: This is documentary, art, and archive material about addiction, psychosis, grief, survival, systems, and unsafe behavior. It is not instruction, medical advice, a challenge, or encouragement to imitate anything shown.";
   const triggerWarning = "TRIGGER WARNING: This project contains extremely graphic depictions of drug use, addiction, and self-destructive behavior. Some material may be especially difficult or triggering for people in early recovery or sobriety.";
-  const supportResource = "SAMHSA National Helpline: 1-800-662-4357";
+  const supportResource = "988 Suicide & Crisis Lifeline (US): call or text 988, or chat at 988lifeline.org · SAMHSA National Helpline: 1-800-662-4357";
   const creatorBio = [
     "I am a son, a brother, newly an uncle, a cat dad, a former good friend, an author, a student, someone who once considered himself a rock-solid blue-collar worker—and, at times, a complete trash bag.",
     "I earned a bachelor’s degree in sociology, with a concentration in deviance, from California University of Pennsylvania in 2021. I am currently one semester away from completing a master’s degree in Security and Intelligence Studies through the University of Pittsburgh’s School of Public and International Affairs.",
@@ -1403,10 +1403,10 @@
         body: "This is not the filmed version of the book. It is the part of the project that can only exist through footage.",
         smallNote: "Six years of cameras already rolling inside active addiction.",
         actions: [
-          { label: "Mini Doc 2: Opening monologue", href: "#mini-doc-2", primary: true },
+          { label: "Mini Doc 2: Psychosis Loops", href: "#mini-doc-2", primary: true },
           { label: "Mini Doc 1: The Ride to Die", href: "#mini-doc-1" },
-          { label: "Enter Ryans Room", href: "/room/" },
-          { label: "Open The Book", href: "/book/" }
+          { label: "Reserve the uncensored premiere", href: "/trap-pass/#premiere" },
+          { label: "Follow the threads to January 22", href: "/map/january-22/" }
         ],
         imageSrc: asset("documentary-banner-gun-pipe-approved.png"),
         imageAlt: "Ryan holding a gun and glass pipe during the documented collapse",
@@ -1416,12 +1416,28 @@
       },
       miniDoc2: {
         title: "Psychosis Loops",
+        status: "Out now · Mini Doc 2",
+        summary: "The sky. The state. The machine. Three loops. Their threads weave through, and cross, dozens of others. But they all come back together and converge on the day: January 22, 2026.",
         embed: {
-          type: "bunny",
-          src: "https://player.mediadelivery.net/embed/766115/1e2d5630-c376-40b0-9d3d-a02335845ae9?autoplay=true&loop=false&muted=true&preload=true&responsive=true",
-          title: "Mini Doc 2: Psychosis Loops — Opening Monologue"
+          type: "youtube",
+          src: "https://www.youtube-nocookie.com/embed/T5bx5bnpwPw?rel=0&playsinline=1&enablejsapi=1",
+          title: "Mini Doc 2: Psychosis Loops"
         },
-        directUrl: "https://player.mediadelivery.net/play/766115/1e2d5630-c376-40b0-9d3d-a02335845ae9"
+        directUrl: "https://youtu.be/T5bx5bnpwPw",
+        directLabel: "Watch on YouTube ↗",
+        contentNote: "Content note: drug use, psychosis, grief and self-destructive behavior. Documentary material, not instructions.",
+        openingMonologue: {
+          label: "Opening monologue (standalone) ↗",
+          href: "https://player.mediadelivery.net/play/766115/1e2d5630-c376-40b0-9d3d-a02335845ae9"
+        },
+        nextUp: {
+          eyebrow: "Up next",
+          title: "Mini Doc 3",
+          subtitle: "Prologue to the Big One",
+          body: "Coming soon to YouTube.",
+          ctaLabel: "Subscribe on YouTube ↗",
+          ctaHref: "https://youtube.com/@imhighoncrackandihaveagun?sub_confirmation=1"
+        }
       },
       miniDoc1: {
         title: "Mini Doc 1: The Ride to Die",
@@ -1590,18 +1606,29 @@
   const c=window.IHOCAIHAGSiteContent;
   Object.assign(c.aboutContent.hero,{body:"A book, documentary and soundtrack built from six years inside addiction, grief and survival. The archive holds the experiences behind them. Start with a film, then follow what catches you.",ctaPrimaryLabel:"Start watching",ctaPrimaryHref:"/watch/#mini-doc-2",ctaSecondaryLabel:"Explore the room",ctaSecondaryHref:"/desk/"});
   Object.assign(c.bookContent.hero,{body:"A documentary memoir still being written. Ryan is in the final quarter of the writing process; no release date is announced.",smallNote:"Preorder: the first 50 hardcover copies are signed and numbered.",ctaPrimaryLabel:"Read the draft sample",ctaPrimaryHref:"#read-sample",ctaSecondaryLabel:"Preorder details",ctaSecondaryHref:"/store/#hardcover"});
-  Object.assign(c.documentaryContent.hero,{body:"Watch the opening monologue from Psychosis Loops or the full first mini doc, The Ride to Die.",smallNote:"Full documentary: release date not yet announced."});
+  Object.assign(c.documentaryContent.hero,{body:"Mini Doc 2, Psychosis Loops, is out now. Watch it here or on YouTube, then go back to the first mini doc, The Ride to Die.",smallNote:"Full documentary: release date not yet announced. Paid Trap Pass holders and the first 50 First-Day Access buyers watch it uncensored on premiere night."});
   Object.assign(c.soundtrackContent.hero,{body:"Start with three tracks chosen by Ryan, then explore how the soundtrack grew from the project.",ctaPrimaryLabel:"Choose a track",ctaPrimaryHref:"#listen-now",ctaSecondaryLabel:"Search Apple Music",ctaSecondaryHref:"https://music.apple.com/search?term=IHOCAIHAG"});
   c.trapPassContent.tiers.find(t=>t.id==='cash-for-trash').description="Monthly digital membership with unique video clips delivered each month from Ryan’s video archive.";
-  c.trapPassContent.tiers.find(t=>t.id==='cash-for-trash').benefits=["Paid digital Trap Pass","Monthly archive video clips","Keep your existing holder identity"];
+  c.trapPassContent.tiers.find(t=>t.id==='cash-for-trash').benefits=["Paid digital Trap Pass","Monthly archive video clips","Full documentary premiere night, uncensored","Keep your existing holder identity"];
   c.trapPassContent.tiers.find(t=>t.id==='handy-sass').description="A physical Trap Pass, lifetime paid Trap Pass status, and monthly archive video clips. Keep your original holder identity.";
-  c.trapPassContent.tiers.find(t=>t.id==='handy-sass').benefits=["Physical Trap Pass","Lifetime paid Trap Pass status","Monthly archive video clips"];
+  c.trapPassContent.tiers.find(t=>t.id==='handy-sass').benefits=["Physical Trap Pass","Lifetime paid Trap Pass status","Monthly archive video clips","Full documentary premiere night, uncensored"];
   const products=c.storeContent.products;
   Object.assign(products.find(p=>p.id==='og-crack-pack'),{status:"Physical preorder bundle",description:"Delivered in a custom-designed Crack Pack box. No delivery date has been announced.",benefits:["Signed hardcover book","First-day documentary access and DVD","Individual handwritten thank-you","T-shirt","Physical soundtrack CD","Digital documentary download","Physical OG Crack Pack coupon","Physical Handy Sass Trap Pass"]});
-  Object.assign(products.find(p=>p.id==='raw-doc'),{status:"Preorder · no release date",description:"The first 50 first-day-access buyers receive a code to watch the complete, uncensored and uncut full documentary on its first night, before public release. The public version goes on sale the next day; a social-media-safe version is planned for YouTube two weeks later. Mini Doc 1 is a separate film.",benefits:["Digital access by code","Full documentary still in production","Release date not announced"]});
+  Object.assign(products.find(p=>p.id==='raw-doc'),{status:"Preorder · no release date",description:"The first 50 first-day-access buyers receive a code to watch the complete, uncensored and uncut full documentary on its first night, before public release. Paid Trap Pass holders get the same premiere-night access. The public version goes on sale the next day; a social-media-safe version is planned for YouTube two weeks later. Mini Doc 1 and Mini Doc 2 are separate films.",benefits:["Digital access by code","Full documentary still in production","Release date not announced"]});
   Object.assign(products.find(p=>p.id==='hardcover'),{status:"Preorder · writing in progress",description:"The book is in the final quarter of writing. The first 50 hardcover copies are signed and chronologically numbered. No release or shipping date is announced."});
   products.find(p=>p.id==='cash-for-trash').description=c.trapPassContent.tiers.find(t=>t.id==='cash-for-trash').description;
   products.find(p=>p.id==='handy-sass').description=c.trapPassContent.tiers.find(t=>t.id==='handy-sass').description;
   c.aboutContent.creator.imageAlt="Ryan Homanics, creator of IHOCAIHAG";
+  // Mini Doc 2 launch (2026-12-21): premiere-night access terms set by Ryan.
+  // Front-end copy only. The First-Day "first 50" cap is not enforced server-side
+  // and no live count exists, so never show a remaining number here.
+  c.trapPassContent.premiere={
+    eyebrow:"Premiere night · uncensored",
+    headline:"See the full documentary first",
+    body:"The complete, uncut cut of IM HIGH ON CRACK AND I HAVE A GUN screens first, before public release, for two groups:",
+    groups:["Every paid Trap Pass holder: Cash For Trash or Handy Sass.","The first 50 Raw Documentary First-Day Access buyers ($9.99). No Trap Pass needed."],
+    note:"Release date not yet announced. Access details go to the email on your pass or order before premiere night. Mini Doc 1 and Mini Doc 2 are separate films and stay free to watch.",
+    actions:[{label:"Get a paid Trap Pass",href:"#pass-tiers",primary:true},{label:"Reserve a First-Day seat · $9.99",href:"/store/#raw-doc"},{label:"Watch Mini Doc 2",href:"/watch/#mini-doc-2"}]
+  };
 
 })();

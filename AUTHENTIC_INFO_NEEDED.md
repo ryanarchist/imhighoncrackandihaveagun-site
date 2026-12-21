@@ -7,7 +7,7 @@ Use this list for anything that should come from Ryan or verified project record
 - Final public website URL and preferred display casing. Current repo/domain candidate: `imhighoncrackandihaveagun.com`.
 - Final Discord invite link or vanity invite. Current verified invite: `https://discord.gg/64MKTrGGsD`.
 - Current official social links. Instagram updated by Ryan on 2026-08-15:
-  - Instagram: `https://www.instagram.com/ihocaihag2/`
+  - Instagram: `https://www.instagram.com/imhighoncrackandihaveagun2/`
   - TikTok: `https://www.tiktok.com/@ihocaihagofficial`
   - Threads: `https://www.threads.net/@ihocaihag`
   - YouTube: `https://youtube.com/@imhighoncrackandihaveagun`
@@ -74,6 +74,12 @@ Use this list for anything that should come from Ryan or verified project record
 
 - Final disclaimer text and placement.
 - Final support/resource links beyond SAMHSA if desired.
+  - Staged on `launch/mini-doc-2` (2026-12-21), awaiting Ryan's approval: "988 Suicide & Crisis Lifeline (US): call or text 988, or chat at 988lifeline.org" added beside SAMHSA in the footer, About, entrance warning and Watch content note.
+- Mini Doc 2 launch (staged, not live), awaiting Ryan's approval:
+  - Premiere-night terms on `/trap-pass/#premiere`: paid Trap Pass holders plus the first 50 First-Day Access buyers. No remaining-count shown, because the 50 cap is not enforced server-side. How access details reach holders and buyers is not built yet.
+  - YouTube chapter timestamps for T5bx5bnpwPw are not on the site.
+  - Share image `assets/trap-house/mini-doc-2-psychosis-loops-share.jpg` (MD2 thumbnail v02).
+  - Discord package files still list `ihocaihag2`; not changed.
 - Age gate choice and exact wording.
 - Privacy policy, terms, cookie/email storage wording, and checkout policy.
 - Image clearance for child photos, family photos, identifiable people, weapons, drugs, money, and platform-sensitive content.

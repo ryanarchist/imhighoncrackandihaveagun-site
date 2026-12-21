@@ -5,7 +5,26 @@
   if (!mount) return;
   const player = mount.querySelector('video');
   const monologue = document.querySelector('#mini-doc-2 iframe');
-  if (monologue) {
+  const isYouTube = monologue && /(^|\.)youtube(-nocookie)?\.com$/.test(new URL(monologue.src).hostname);
+  // One stream at a time: Mini Doc 2 (YouTube) and Mini Doc 1 (HLS) pause each other.
+  function pauseFeatured() {
+    if (isYouTube && monologue.contentWindow) {
+      monologue.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+    }
+  }
+  if (monologue && isYouTube) {
+    const listen = () => monologue.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'mini-doc-2', channel: 'widget' }), '*');
+    monologue.addEventListener('load', listen);
+    window.addEventListener('message', (event) => {
+      if (event.source !== monologue.contentWindow || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(event.origin)) return;
+      let data; try { data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; } catch { return; }
+      if (data?.info?.playerState === 1) player.pause();
+    });
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#mini-doc-2') player.pause();
+      if (location.hash === '#mini-doc-1') pauseFeatured();
+    });
+  } else if (monologue) {
     const source = new URL(monologue.src);
     function switchFilm() {
       if (!['#mini-doc-1', '#mini-doc-2'].includes(location.hash)) return;
@@ -87,6 +106,7 @@
   });
   player.addEventListener('loadedmetadata', () => { play.disabled = false; message('Ready to play.'); });
   player.addEventListener('playing', () => { play.textContent = 'PAUSE'; message(''); });
+  player.addEventListener('play', pauseFeatured);
   player.addEventListener('pause', () => { play.textContent = 'PLAY MINI DOC 1'; });
   player.addEventListener('waiting', () => message('Buffering…'));
   player.addEventListener('error', () => message('This video could not load. Check your connection or video access, then retry.', true));

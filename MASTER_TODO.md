@@ -8,7 +8,7 @@ This is the structured working list from the campaign/security/project backbone.
 - Use the core logline: `A self-documented addiction archive becoming a book, documentary, soundtrack, Discord community, Trap Pass system, and living website.`
 - Use the public positioning: raw documentary/art/archive project about addiction, psychosis, grief, survival, systems, and building something permanent out of the wreckage.
 - Confirm final official link list with Ryan before public launch.
-- Instagram handle resolved to `@ihocaihag2` on 2026-08-15.
+- Instagram handle resolved to `@ihocaihag2` on 2026-08-15; corrected by Ryan to `@imhighoncrackandihaveagun2` on 2026-12-21 (site config already used it).
 - Keep `PROJECT_BACKBONE.md` as the shared source-of-truth memory layer.
 
 ## 2. Fix The Public Funnel

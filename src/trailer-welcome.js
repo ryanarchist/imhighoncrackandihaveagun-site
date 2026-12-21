@@ -10,9 +10,10 @@
   const host = document.getElementById('trailer-player');
   const status = document.getElementById('trailer-status');
   const help = document.getElementById('trailer-help');
+  const film = document.getElementById('trailer-film');
   if (![play, skip, back, poster, host, status, help].every(Boolean)) return;
 
-  const sessionKey = 'ihocaihag.trailer.1e2d5630.seen';
+  const sessionKey = 'ihocaihag.trailer.md2-launch.seen';
   const historyKey = 'ihocaihagTrailerWelcome';
   const initialStatus = status.textContent;
   let chosen = false;
@@ -145,7 +146,7 @@
     }, 12000);
   });
 
-  skip.addEventListener('click', event => {
+  function leaveTo(link) { return event => {
     if (!normalClick(event)) return;
     event.preventDefault();
     if (!dialog.open || closing) return;
@@ -155,9 +156,12 @@
     finishClose(false);
     // Replace the temporary dialog history entry, so Back returns to the
     // disclaimer instead of reopening or trapping the visitor in the player.
-    if (replace) window.location.replace(skip.href);
-    else window.location.assign(skip.href);
-  });
+    if (replace) window.location.replace(link.href);
+    else window.location.assign(link.href);
+  }; }
+  skip.addEventListener('click', leaveTo(skip));
+  // Optional: the full film on Watch leaves the dialog the same way Skip does.
+  if (film) film.addEventListener('click', leaveTo(film));
   back.addEventListener('click', returnToDisclaimer);
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
