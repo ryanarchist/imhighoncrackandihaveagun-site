@@ -13,6 +13,7 @@ const {
   freePassPromotionCode,
   isActiveStatus
 } = require("../_utils/trapPassPromotions");
+const { maskEmail, sendSignInCode } = require("../_utils/walletSessions");
 
 function sendJson(res, status, body) {
   res.statusCode = status;
@@ -138,6 +139,25 @@ module.exports = async function handler(req, res) {
       p_wallet_address: "",
       p_thread_keys: ["trap-pass-lore", "public-project-witness"]
     });
+    if (result?.existed) {
+      // An existing holder signs in with an emailed code. The claim response never returns their pass,
+      // so typing someone else's email here reveals nothing.
+      let code = { sent: false, reason: "not_sent" };
+      try {
+        code = await sendSignInCode(email);
+      } catch (error) {
+        console.warn("Sign-in code for existing holder failed:", error.message);
+      }
+      return sendJson(res, 200, {
+        ok: true,
+        existed: true,
+        signInRequired: true,
+        codeRequested: true,
+        rateLimited: code.reason === "rate_limited" || code.reason === "daily_cap",
+        email: maskEmail(email)
+      });
+    }
+
     const pass = passFromResult(result);
     let notification = { sent: false, reason: "existing_pass" };
     let discount = { ready: false, reason: "stripe_not_configured" };

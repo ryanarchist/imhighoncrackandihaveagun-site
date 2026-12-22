@@ -1566,7 +1566,7 @@
       recovery: {
         eyebrow: "Open My Pass",
         headline: "Open Your Wallet",
-        body: "Enter the email you used to claim your Trap Pass. This opens your holder and card view on this device. Your claim email stays private."
+        body: "Enter the email you used to claim your Trap Pass. We'll email you a 6-digit code; enter it here to open your wallet on this device. Your claim email stays private."
       },
       explainer: {
         eyebrow: "What A Trap Pass Is",

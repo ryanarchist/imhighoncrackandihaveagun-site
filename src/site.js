@@ -1355,9 +1355,11 @@
         </section>
         ${publicOnly ? `
           <section class="wallet-section panel">
-            <header class="section-header"><span class="eyebrow">Wallet Access</span><h2>THIS PASS IS OPEN</h2></header>
-            <p class="section-copy">To open it again on this device, come back to My Pass. To use another device, enter the same claim email.</p>
-            <div class="cta-row"><button class="button" type="button" data-wallet-signout>${esc(actions.signOut || "Close Wallet")}</button>${button(actions.claimNewPass || "Claim Another Pass", "/trap-pass/")}</div>
+            <header class="section-header"><span class="eyebrow">Wallet Access</span><h2>${wallet.signedIn ? "SIGNED IN" : "THIS PASS IS OPEN"}</h2></header>
+            <p class="section-copy">${wallet.signedIn
+              ? esc(`Signed in on this device as ${wallet.signedInEmail || "your claim email"}. It stays open here for 30 days unless you sign out. On another device, enter the same email and we'll send a code.`)
+              : "To open it again on this device, come back to My Pass. To use another device, enter your claim email and we'll send a 6-digit code."}</p>
+            <div class="cta-row"><button class="button" type="button" data-wallet-signout>${esc(wallet.signedIn ? "Sign out" : (actions.signOut || "Close Wallet"))}</button>${button(actions.claimNewPass || "Claim Another Pass", "/trap-pass/")}</div>
             <div class="notice" data-wallet-notice></div>
           </section>
         ` : `
@@ -1387,7 +1389,7 @@
         <article class="panel">
           ${accessReady ? `<form class="pass-form" data-wallet-recovery-form>
             <label class="field"><span>${esc(forms.email || "Claim email")}</span><input name="email" type="email" autocomplete="email" required /></label>
-            <button class="button primary" type="submit">${esc(forms.myPass || "Open My Pass")}</button>
+            <button class="button primary" type="submit">Email me a code</button>
           </form>` : ""}
           <div class="notice${message || !accessReady ? " active" : ""}" data-wallet-recovery-notice>${esc(message || (!accessReady ? "Trap Pass lookup is unavailable right now." : ""))}</div>
         </article>
@@ -1482,6 +1484,56 @@
     return renderLegacy(page);
   }
 
+  function signInCodeForm(maskedEmail, message) {
+    return `
+      <form class="pass-form sign-in-code-form" data-sign-in-code-form>
+        <p class="section-copy">${esc(message || "Check your email for a 6-digit code.")}${maskedEmail ? ` <strong>${esc(maskedEmail)}</strong>` : ""}</p>
+        <label class="field"><span>6-digit code</span><input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required /></label>
+        <div class="cta-row">
+          <button class="button primary" type="submit">Open my wallet</button>
+          <button class="button" type="button" data-sign-in-resend>Send a new code</button>
+        </div>
+        <div class="notice" data-sign-in-code-notice></div>
+      </form>
+    `;
+  }
+
+  // Wires a code form rendered by signInCodeForm. onWallet receives the opened wallet.
+  function wireSignInCode(container, email, onWallet, options = {}) {
+    const form = container.querySelector("[data-sign-in-code-form]");
+    const notice = container.querySelector("[data-sign-in-code-notice]");
+    if (!form) return;
+    form.querySelector("input[name=code]")?.focus();
+    const say = (text, error = false) => {
+      notice.className = `notice${error ? " error" : ""} active`;
+      notice.textContent = text;
+    };
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submit = form.querySelector("button[type=submit]");
+      submit.disabled = true;
+      say(states.loading || "Loading...");
+      try {
+        const wallet = await window.TrapHouse.verifySignInCodeAsync(email, new FormData(form).get("code"), options);
+        onWallet(wallet);
+      } catch (error) {
+        submit.disabled = false;
+        say(error.message || states.error || "Something went wrong.", true);
+      }
+    });
+    form.querySelector("[data-sign-in-resend]")?.addEventListener("click", async (event) => {
+      event.currentTarget.disabled = true;
+      try {
+        const result = await window.TrapHouse.sendSignInCodeAsync(email);
+        say(result.message || "A new code is on its way.");
+      } catch (error) {
+        say(error.message || states.error || "Something went wrong.", true);
+      } finally {
+        setTimeout(() => { event.target.disabled = false; }, 20000);
+      }
+    });
+  }
+
   function wireTrapPassClaim() {
     const form = document.querySelector("[data-trap-pass-claim]");
     const output = document.querySelector("[data-claim-output]");
@@ -1513,8 +1565,18 @@
           output.innerHTML = `<strong>${esc(result.existed ? `${dropLabel} saved in your wallet.` : `${dropLabel} added to your wallet.`)}</strong><p>${esc(`${passId} / ${cardSerial}`)}</p><div class="cta-row">${button("Open my wallet", "/my-pass/", true)}${validationButton}${copyButton}</div>`;
           wireCopyButtons();
           refreshNav();
+        } else if (result?.signInRequired && result.codeRequested) {
+          output.className = "notice active";
+          output.innerHTML = signInCodeForm(result.maskedEmail, result.message);
+          const dropLabel = content.trapPassContent?.currentDrop?.shortLabel || "Your pass";
+          wireSignInCode(output, result.email, (wallet) => {
+            const passId = wallet.holderPublicId || "Trap Pass ready";
+            const dropCard = (wallet.cards || []).find((card) => card.waveId === window.TrapHouse?.config?.dropReleaseId) || wallet.featuredPass;
+            output.innerHTML = `<strong>${esc(`${dropLabel} saved in your wallet.`)}</strong><p>${esc(`${passId} / ${dropCard?.cardSerial || ""}`)}</p><div class="cta-row">${button("Open my wallet", "/my-pass/", true)}</div>`;
+            refreshNav();
+          }, { claimRelease: window.TrapHouse?.config?.dropReleaseId });
         } else {
-          output.className = `notice${result?.blocked ? " error" : ""} active`;
+          output.className = `notice${result?.blocked || result?.signInRequired ? " error" : ""} active`;
           output.textContent = result?.message || "Check your email for a secure access link.";
         }
       } catch (error) {
@@ -1541,9 +1603,17 @@
         notice.className = "notice active";
         notice.textContent = states.loading || "Loading...";
         try {
-          const result = await window.TrapHouse.requestAccessAsync(new FormData(form).get("email"));
+          const email = new FormData(form).get("email");
+          const result = await window.TrapHouse.requestAccessAsync(email);
           if (result?.wallet) {
             showWallet(result.wallet);
+            return;
+          }
+          if (result?.codeRequested) {
+            form.outerHTML = signInCodeForm(result.maskedEmail, result.message);
+            notice.className = "notice";
+            notice.textContent = "";
+            wireSignInCode(output, result.email || email, showWallet);
             return;
           }
           const openedWallet = await window.TrapHouse.getMyWalletAsync();

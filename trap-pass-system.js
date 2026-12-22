@@ -8,6 +8,8 @@
   const sessionHolderKey = storageConfig.sessionHolderKey || "iho_trap_pass_v2:session_holder";
   const authAccessTokenKey = storageConfig.authAccessTokenKey || "iho_trap_pass_v2:auth_access";
   const publicWalletSessionKey = storageConfig.publicWalletSessionKey || "iho_trap_pass_v2:public_wallet:serial-v2";
+  // Wallet sign-in session from an emailed code. Kept on this device until sign-out or 30 days.
+  const walletSessionTokenKey = storageConfig.walletSessionTokenKey || "iho_trap_pass_v2:wallet_session";
   const legacyRegistryKey = storageConfig.legacyRegistryKey || "iho_trap_house_v1:registry";
   const legacyCurrentPassKey = storageConfig.legacyCurrentPassKey || "iho_trap_house_v1:current_pass_id";
   const localHosts = new Set(["localhost", "127.0.0.1", "::1", ""]);
@@ -532,7 +534,33 @@
     }
   }
 
+  function getWalletSessionToken() {
+    const token = localGet(walletSessionTokenKey) || "";
+    return /^[A-Za-z0-9_-]{40,60}$/.test(token) ? token : "";
+  }
+
+  function setWalletSessionToken(token) {
+    try {
+      if (token) window.localStorage.setItem(walletSessionTokenKey, token);
+      else window.localStorage.removeItem(walletSessionTokenKey);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
   function signOut() {
+    const token = getWalletSessionToken();
+    const endpoint = signInEndpoint();
+    if (token && endpoint) {
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ action: "sign-out", sessionToken: token }),
+        keepalive: true
+      }).catch(() => {});
+    }
+    setWalletSessionToken("");
     sessionSet(sessionHolderKey, "");
     sessionSet(authAccessTokenKey, "");
     savePublicWalletSession(null);
@@ -680,6 +708,50 @@
     return sanitize(siteConfig.trapPassClaimEndpoint, 260);
   }
 
+  function signInEndpoint() {
+    const configured = sanitize(siteConfig.trapPassSignInEndpoint, 260);
+    if (configured) return configured;
+    const wallet = walletEndpoint();
+    return wallet ? wallet.replace(/\/wallet$/, "/sign-in") : "";
+  }
+
+  async function signInRequest(payload) {
+    const endpoint = signInEndpoint();
+    if (!endpoint) throw new Error("Sign-in is unavailable right now.");
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || data.error || "Sign-in is unavailable right now.");
+    return data;
+  }
+
+  // Emails a 6-digit code to the address if it holds a pass. The answer is the same either way.
+  async function sendSignInCodeAsync(email) {
+    const clean = normalizeEmail(email);
+    if (!isEmail(clean)) throw new Error("Enter a valid email.");
+    const data = await signInRequest({ action: "send", email: clean });
+    return { ok: true, codeRequested: true, email: clean, maskedEmail: data.email || "", message: data.message || "Check your email for a 6-digit code." };
+  }
+
+  // Checks the code, keeps the session on this device and opens the wallet.
+  // options.claimRelease adds that release to the wallet straight away (used by the claim form).
+  async function verifySignInCodeAsync(email, code, options = {}) {
+    const clean = normalizeEmail(email);
+    const digits = String(code || "").replace(/\D/g, "");
+    if (digits.length !== 6) throw new Error("Enter the 6-digit code from the email.");
+    const data = await signInRequest({ action: "verify", email: clean, code: digits });
+    if (!data.sessionToken) throw new Error("Sign-in failed. Send a new code.");
+    setWalletSessionToken(data.sessionToken);
+    const wallet = await lookupServerWalletAsync("session", options.claimRelease
+      ? { action: "claim-release", releaseId: options.claimRelease }
+      : {});
+    if (!wallet) throw new Error("You're signed in, but no Trap Pass was found for this email.");
+    return wallet;
+  }
+
   async function claimHolderServerAsync(input = {}) {
     const endpoint = claimEndpoint();
     if (!endpoint) return null;
@@ -699,6 +771,19 @@
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.message || data.error || "Trap Pass signup is unavailable right now.");
+    if (data.signInRequired) {
+      return {
+        ok: true,
+        existed: true,
+        signInRequired: true,
+        codeRequested: !data.rateLimited,
+        email,
+        maskedEmail: data.email || "",
+        message: data.rateLimited
+          ? "This email already has a Trap Pass. Too many codes were requested; wait 15 minutes, then use My Pass to sign in."
+          : "This email already has a Trap Pass. We emailed a 6-digit code to sign in and add the new wave."
+      };
+    }
 
     const pass = data?.pass || data?.[0]?.pass || null;
     if (!pass) throw new Error("Trap Pass claim did not return a pass.");
@@ -720,12 +805,19 @@
     const raw = sanitize(query, 220);
     if (!raw) return null;
 
+    const token = options.public ? "" : getWalletSessionToken();
+    // The token goes in the body: the API's CORS rules allow only the Content-Type header.
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ query: raw, action: options.action, releaseId: options.releaseId })
+      body: JSON.stringify({ query: raw, action: options.action, releaseId: options.releaseId, sessionToken: token || undefined })
     });
     const data = await response.json().catch(() => ({}));
+    if (response.status === 401 && token) {
+      setWalletSessionToken("");
+      savePublicWalletSession(null);
+      throw new Error("Your sign-in has expired. Enter your email to get a new code.");
+    }
     if (!response.ok) throw new Error(data.error || "wallet_lookup_failed");
 
     const wallet = data?.wallet || null;
@@ -743,8 +835,8 @@
     } catch (error) {
       console.warn("Server Trap Pass wallet lookup failed:", error.message);
     }
-    if (!passConfig.claims?.publicLookupRpc) return null;
-    const lookupQuery = raw.includes("@") ? normalizeEmail(raw) : legacyLiveLookupQuery(raw);
+    if (!passConfig.claims?.publicLookupRpc || raw.includes("@")) return null;
+    const lookupQuery = legacyLiveLookupQuery(raw);
     const lookup = await supabaseRpc(passConfig.claims.publicLookupRpc, { p_query: lookupQuery });
     const pass = lookup?.pass || lookup?.[0]?.pass || null;
     if (!pass) {
@@ -771,17 +863,7 @@
           : "No local review wallet exists for that email."
       };
     }
-    if (passConfig.claims?.publicLookupRpc) {
-      const wallet = await lookupPublicWalletAsync(clean);
-      return {
-        ok: true,
-        wallet,
-        publicClaimOnly: Boolean(wallet),
-        message: wallet
-          ? "My Pass opened."
-          : "No Trap Pass was found for that email yet. Claim your free pass first."
-      };
-    }
+    if (signInEndpoint()) return sendSignInCodeAsync(clean);
     await captureEntryEmail({ email: clean, source: "trap_pass_recovery" });
     return {
       ok: true,
@@ -846,6 +928,9 @@
       return walletBundle(state, getSessionHolder(state));
     }
     const accessToken = getAuthAccessToken();
+    if (!accessToken && getWalletSessionToken()) {
+      return lookupServerWalletAsync("session");
+    }
     if (!accessToken) {
       const saved = loadPublicWalletSession();
       if (!saved) return null;
@@ -897,6 +982,9 @@
       return walletBundle(state, holder);
     }
     const accessToken = getAuthAccessToken();
+    if (!accessToken && getWalletSessionToken()) {
+      return lookupServerWalletAsync("session", { action: "claim-release", releaseId: release.id });
+    }
     if (!accessToken) {
       const wallet = loadPublicWalletSession();
       if (!wallet) throw new Error("Open your wallet first.");
@@ -951,7 +1039,7 @@
     if (!isAcceptedSerialFormat(clean)) return { valid: false, status: "INVALID TRAP PASS" };
     if (isLocalReviewHost()) return validateSerialLocal(clean);
     try {
-      const wallet = await lookupServerWalletAsync(clean, { save: false });
+      const wallet = await lookupServerWalletAsync(clean, { save: false, public: true });
       if (wallet?.featuredPass || wallet?.cards?.length) {
         return { valid: true, status: "VALID TRAP PASS", profileAvailable: false, profileUrl: "" };
       }
@@ -981,7 +1069,7 @@
     if (!passConfig.holderId?.pattern?.test(clean) && !passConfig.cardSerial?.pattern?.test(clean) && !passConfig.cardSerial?.legacyPattern?.test(clean)) return { valid: false };
     if (isLocalReviewHost()) return publicProfileFromHolder(loadState(), findHolderByPublicId(loadState(), clean));
     try {
-      const wallet = await lookupServerWalletAsync(clean, { save: false });
+      const wallet = await lookupServerWalletAsync(clean, { save: false, public: true });
       if (wallet?.holderPublicId) {
         return {
           valid: true,
@@ -1439,6 +1527,9 @@
     claimHolderAsync,
     createTrapPassAsync: claimHolderAsync,
     requestAccessAsync,
+    sendSignInCodeAsync,
+    verifySignInCodeAsync,
+    isWalletSignedIn: () => Boolean(getWalletSessionToken()),
     lookupPublicWalletAsync,
     lookupServerWalletAsync,
     claimNewReleaseAsync,

@@ -1,6 +1,7 @@
 const path = require("path");
 const { pathToFileURL } = require("url");
 const { handleCors } = require("../_utils/cors");
+const { maskEmail, readSessionToken, sessionEmail } = require("../_utils/walletSessions");
 
 const CURRENT_RELEASE = {
   id: "gen-2-wave-1-no-brakes",
@@ -349,8 +350,14 @@ module.exports = async function handler(req, res) {
 
   try {
     const body = await parseRequest(req);
-    const query = String(body.query || body.email || body.serial || "").trim();
+    const token = readSessionToken(req, body);
+    const signedInEmail = token ? await sessionEmail(token) : "";
+    if (token && !signedInEmail) return sendJson(res, 401, { error: "session_expired" });
+    // Signed in: the session decides whose wallet opens. Otherwise only pass IDs and serials are looked up;
+    // an email address needs a sign-in code first (api/trap-pass/sign-in).
+    const query = signedInEmail || String(body.query || body.email || body.serial || "").trim();
     if (!query) return sendJson(res, 400, { error: "query_required" });
+    if (!signedInEmail && isEmail(query)) return sendJson(res, 200, { ok: true, found: false, wallet: null, signInRequired: true });
 
     let freePass = await findFreePass(query).catch(() => null);
     const entitlements = await findStripeEntitlements(freePass?.email_normalized || query).catch(() => []);
@@ -362,6 +369,10 @@ module.exports = async function handler(req, res) {
     }
     const wallet = await walletFromRecords(freePass, entitlements);
     const matchedWallet = COLLECTIBLE_SERIAL.test(query) && !wallet?.cards?.some((card) => card.cardSerial === normalizeSerial(query)) ? null : wallet;
+    if (matchedWallet && signedInEmail) {
+      matchedWallet.signedIn = true;
+      matchedWallet.signedInEmail = maskEmail(signedInEmail);
+    }
     return sendJson(res, 200, { ok: true, found: Boolean(matchedWallet), wallet: matchedWallet });
   } catch (error) {
     const status = error.message === "request_body_too_large" ? 413 : 500;
