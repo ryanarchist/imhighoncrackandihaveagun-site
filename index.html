@@ -238,9 +238,6 @@ main>.enter{margin:0 auto 72px}
 @media(max-width:740px){.md3{grid-template-columns:100%;gap:24px}.lpCard{padding:28px 0 8px}.ed img{width:120px}}
 
 /* Voting section uses the site-wide project fonts (see src/typography.css). */
-@font-face{font-family:"Wrong Time Wrong Place";font-display:swap;src:url("/assets/fonts/WrongTimeWrongPlace.ttf") format("truetype");size-adjust:140%}
-@font-face{font-family:"Punk Typewriter";font-display:swap;src:url("/assets/fonts/PunkTypewriter.otf") format("opentype");size-adjust:135%}
-@font-face{font-family:"Orange Typewriter";font-display:swap;src:url("/assets/fonts/OrangeTypewriter.ttf") format("truetype")}
 #song-vote{--display:"Wrong Time Wrong Place",Impact,sans-serif;--condensed:"Punk Typewriter","Courier New",monospace;--typewriter:"Orange Typewriter","Courier New",monospace;font-family:var(--typewriter)}
 #song-vote h2{font-family:var(--display);line-height:1.15;letter-spacing:.025em;font-size:clamp(34px,4.2vw,56px)}
 #song-vote .tag,#song-vote h3,#song-vote .btn,.svResult p{font-family:var(--condensed);font-weight:400}
@@ -265,7 +262,7 @@ main>.enter{margin:0 auto 72px}
 .svStatus{font-size:15px;color:var(--gold)}.svStatus:empty{display:none}.svTally{margin-top:22px;color:var(--paper)}.svTally:empty{display:none}.svNote{margin-top:22px;font-size:14px;color:#9cb4b1}
 @media(max-width:860px){.svList{grid-template-columns:100%;max-width:400px;margin-inline:auto}}
 </style>
-<link rel="stylesheet" href="/src/trailer-welcome.css?v=20261221-landing"><script src="/src/trailer-welcome.js?v=20261221-landing" defer></script><script src="/src/song-vote.js?v=20261222b" defer></script>
+<link rel="stylesheet" href="/src/typography.css"><link rel="stylesheet" href="/src/landing-fonts.css?v=20261222"><link rel="stylesheet" href="/src/trailer-welcome.css?v=20261221-landing"><script src="/src/trailer-welcome.js?v=20261221-landing" defer></script><script src="/src/song-vote.js?v=20261222b" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to the page</a>
@@ -335,7 +332,7 @@ main>.enter{margin:0 auto 72px}
       <p class="tag">Inside the blister</p>
       <h2 id="blister-title">Three objects. <span>Three ways in.</span></h2>
       <div class="grid3">
-        <a class="obj" href="/archive/entry-001/"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 20 C 40 6, 60 6, 60 20 C 60 34, 40 34, 32 20 C 24 6, 4 6, 4 20 C 4 34, 24 34, 32 20 Z" fill="none" stroke="#3fe8da" stroke-width="3"/></svg><span class="label">01 · The loop</span><h3>Infinity and timelines</h3><p>A handwritten page from November 12, 2025. Archive entry #1.</p><span class="go">Read the page →</span></a>
+        <a class="obj" href="/archive/entry-001/"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 20 C 40 6, 60 6, 60 20 C 60 34, 40 34, 32 20 C 24 6, 4 6, 4 20 C 4 34, 24 34, 32 20 Z" fill="none" stroke="#3fe8da" stroke-width="3"/></svg><span class="label">01 · The loop</span><h3>Infinity and timelines</h3><p>A handwritten page from November 12, 2025. Archive entry one.</p><span class="go">Read the page →</span></a>
         <a class="obj o" href="/watch/#mini-doc-2"><svg viewBox="0 0 64 40" aria-hidden="true"><circle cx="18" cy="20" r="12" fill="none" stroke="#ff6b1a" stroke-width="3"/><path d="M30 20 H58" stroke="#ff6b1a" stroke-width="5" stroke-linecap="round"/><path d="M10 16 Q18 10 26 16" fill="none" stroke="#3fe8da" stroke-width="2"/></svg><span class="label">02 · The scoop</span><h3>The world in a screen</h3><p>What the cameras caught, and what I thought I was seeing. Mini Doc 2.</p><span class="go">Watch the film →</span></a>
         <a class="obj o" href="/map/january-22/"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M20 18 C 14 18, 12 8, 22 6 C 26 0, 38 0, 42 6 C 52 8, 50 18, 44 18 Z" fill="none" stroke="#ff6b1a" stroke-width="3"/><path d="M30 18 V32 M34 18 V32 M22 36 H42" stroke="#ff6b1a" stroke-width="3" stroke-linecap="round"/></svg><span class="label">03 · The mental nuke</span><h3>January 22</h3><p>One day where nine threads converge. Includes discussion of a suicidal crisis.</p><span class="go">Open the map →</span></a>
       </div>
@@ -367,7 +364,7 @@ main>.enter{margin:0 auto 72px}
     <div class="wrap">
       <p class="tag">New song / IHOCAIHAG</p>
       <h2 id="sv-title">Before I serve this country <span>I'll serve crack</span></h2>
-      <p class="svRule" style="margin-top:16px;max-width:640px">One song, three versions. Play them, then vote for your favorite. The winner becomes the official single release. One vote per device, and you can switch it any time before voting closes.</p>
+      <p class="svRule" style="margin-top:16px;max-width:640px">One song, three versions. Play them, then vote for your favorite. The winner becomes the official single release. One vote per device, and you can switch it until voting closes.</p>
       <div class="svList"></div>
       <p class="svStatus" role="status" aria-live="polite"></p>
       <p class="svTally"></p>

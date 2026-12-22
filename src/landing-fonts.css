@@ -1,0 +1,23 @@
+/* Homepage and About: the site-wide project fonts (load after typography.css).
+   Two of the project fonts have blank glyphs for ’ and ·, so those characters come from another file. */
+@font-face{font-family:"Wrong Time Wrong Place";src:url("/assets/fonts/ofl/anton-400.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+B7,U+2018-201D}
+@font-face{font-family:"Punk Typewriter";src:url("/assets/fonts/OrangeTypewriter.ttf") format("truetype");font-weight:400;font-display:swap;unicode-range:U+B7}
+body{font-family:var(--typewriter)}
+.now strong,.banner,.jan strong,.portrait figcaption span,.loops b{font-family:var(--display)!important;font-weight:400;letter-spacing:.025em;line-height:1.15}
+.brand span,.tag,.label,nav,.menu,.btn,.textlink,.switches,.switches button,figcaption,.go,.enter,.loops strong{font-family:var(--condensed)!important;font-weight:400;letter-spacing:.04em}
+h1{font-size:min(5.7vw,76px);line-height:1.17!important}
+h1 span{position:relative}h1 span:first-child{z-index:1}
+.story h2+p{margin-top:20px}.book figcaption{letter-spacing:.02em}
+h2{font-size:clamp(36px,4.1vw,56px)}
+h3{font-size:clamp(27px,2.5vw,36px);line-height:1.25;text-transform:none}
+.brand{font-size:28px}.brand span{font-size:13px}
+nav a{font-size:17px}
+.btn{font-size:19px;text-transform:none;text-align:center;line-height:1.25;padding-block:8px}
+.wallet{font-size:18px;padding-block:4px}
+.tag,.label{font-size:17px}
+.textlink,.go,.enter{font-size:18px;text-transform:none}
+.loops strong{font-size:19px;text-transform:none}
+.obj h3{font-size:27px}.ed h3{font-size:30px}
+.foot h2{font-size:26px}
+@media(max-width:940px){.btn{font-size:17px}.wallet{font-size:16px}}
+@media(max-width:740px){h1{font-size:min(10.2vw,62px)}h2{font-size:clamp(31px,8.6vw,46px)}.tag{font-size:15px}nav a{font-size:16px}.brand{font-size:25px}}
