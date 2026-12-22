@@ -1,0 +1,27 @@
+{
+  "id": "soundtrack-song-1",
+  "title": "IHOCAIHAG - Before I Serve This Country I'll Serve Crack",
+  "enabled": true,
+  "closesAt": null,
+  "winner": null,
+  "versions": [
+    {
+      "id": "v1",
+      "label": "V1",
+      "video": "https://player.mediadelivery.net/embed/766115/e5786f29-f882-4b3d-8028-81d69be6e265",
+      "poster": "/assets/trap-house/song-vote-v1.webp"
+    },
+    {
+      "id": "v2",
+      "label": "V2",
+      "video": "https://player.mediadelivery.net/embed/766115/6d1aec84-a4b9-43aa-9b8f-4f992edf4e6e",
+      "poster": "/assets/trap-house/song-vote-v2.webp"
+    },
+    {
+      "id": "v3",
+      "label": "V3",
+      "video": "https://player.mediadelivery.net/embed/766115/5895f455-e8f5-43cd-a3fd-4c71ba4b1832",
+      "poster": "/assets/trap-house/song-vote-v3.webp"
+    }
+  ]
+}
