@@ -69,7 +69,7 @@ for (const file of htmlFiles) {
   }
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const value = match[1];
-    if (/^(?:https?:|mailto:|tel:|data:|javascript:|#)/i.test(value)) continue;
+    if (/^(?:https?:|mailto:|tel:|sms:|data:|javascript:|#)/i.test(value)) continue;
     if (!localTargetExists(value)) fail(file, `missing local target ${value}`);
   }
 }
