@@ -1,3 +1,37 @@
 # Preserve the source artwork while keeping this poster out of the public site.
+# 2026-12-21: also keep internal notes, database files, server code and tooling off the public site.
+# These stay in the repo; GitHub Pages simply stops serving them.
 exclude:
   - assets/site-foundation/entrance-disclaimer-3.png
+  - AGENTS.md
+  - ASSETS_TODO_FOR_RYAN.md
+  - AUTHENTIC_INFO_NEEDED.md
+  - CONTENT_TODO_FOR_RYAN.md
+  - DISCORD_LIVE_NOW.md
+  - DISCORD_PUBLIC_RELEASE.md
+  - DISCORD_SETUP.md
+  - LAUNCH_COSTS_AND_SUPPLIES.md
+  - LAUNCH_READY_HANDOFF.md
+  - MASTER_TODO.md
+  - PROJECT_BACKBONE.md
+  - README.md
+  - SITE_POLISH_AUDIT.md
+  - STORE_LAUNCH_CHECKLIST.md
+  - STORE_STRIPE_SUPABASE_AUDIT.md
+  - STRIPE_CHECKOUT_SETUP.md
+  - SUPABASE_BREVO_SETUP.md
+  - TODO.md
+  - api
+  - supabase
+  - scripts
+  - discord-setup-package
+  - package.json
+  - pnpm-lock.yaml
+  - Codex Installer.exe
+  - Microsoft.Services.Store.winmd
+  # Ryan decides: unreleased manuscripts. Uncomment to take them off the public site.
+  # - ihocaig.docx
+  # - an-apocalyptic-paradise.docx
+  # - an-apocalyptic-paradise.txt
+  # - to-die-in-july.docx
+  # - to-die-in-july.txt

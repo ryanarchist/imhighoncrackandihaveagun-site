@@ -100,10 +100,17 @@
     },
     { id: "gen-2-wave-2-unplug-become-slug", slug: "unplug-become-slug",
       generation: 2, waveNumber: 2, name: "Unplug & Become Slug", prefix: "SLUG",
-      claimEnabled: true, legacyManualVerificationRequired: false,
+      claimEnabled: false, legacyManualVerificationRequired: false,
       frontArtwork: "/assets/trap-house/trap-pass-gen2-wave2-photographic.png",
       backArtwork: "", backPlaceholder: "UNPLUG & BECOME SLUG / GEN 2 WAVE 2",
-      status: "current", displayOrder: 6 }
+      status: "released", displayOrder: 6 },
+    { id: "gen-2-wave-3-loops-scoops-mental-nukes", slug: "loops-scoops-mental-nukes",
+      generation: 2, waveNumber: 3, name: "Loops, Scoops and Mental Nukes", prefix: "LSMN",
+      claimEnabled: true, legacyManualVerificationRequired: false,
+      frontArtwork: "/assets/trap-house/trap-pass-gen2-wave3-regular.jpg",
+      backArtwork: "", frontPlaceholder: "LOOPS, SCOOPS AND MENTAL NUKES",
+      backPlaceholder: "LOOPS, SCOOPS AND MENTAL NUKES / GEN 2 WAVE 3",
+      status: "current", displayOrder: 7 }
 
   ];
 
@@ -206,10 +213,12 @@
     },
     cardSerial: {
       padding: 4,
-      pattern: /^(ROD|W3D|AHD|BTS|NB|HS|CFT|SLUG)-\d{4,}(?:-R[2-9]\d*)?$/,
+      pattern: /^(ROD|W3D|AHD|BTS|NB|HS|CFT|SLUG|LSMN)-\d{4,}(?:-R[2-9]\d*)?$/,
       legacyPattern: /^W[1-4]-\d{4,}$/
     },
     currentReleaseId: "gen-2-wave-1-no-brakes",
+    // The wave new and returning holders add on claim (front end + wallet API must agree).
+    dropReleaseId: "gen-2-wave-3-loops-scoops-mental-nukes",
     releases,
     tiers,
     publicFieldAllowlist,

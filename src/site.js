@@ -731,38 +731,39 @@
 
   function renderTrapPass() {
     const page = content.trapPassContent || {};
-    const wave = page.waveTwo || {};
+    const wave = page.currentDrop || page.waveTwo || {};
     const localReview = Boolean(window.TrapHouse?.admin?.localReview);
     const claimsOpen = localReview
       || Boolean(window.TrapHouse?.config?.claims?.publicFreeClaimsEnabled)
       || Boolean(window.TrapHouse?.config?.recovery?.emailProviderConfigured);
     return `
-      <section class="visitor-intro"><h2>Your pass. Your place in the story.</h2><p>A Trap Pass gives you a permanent holder identity and a wallet of collectible releases. Claim the current free release, or open your existing wallet. Use the same email to keep your number and earlier passes.</p><p>Free: holder identity and collectible. Cash For Trash: monthly paid archive clips. Handy Sass: physical pass, lifetime paid status and monthly clips.</p><div class="visitor-actions"><a href="#claim">Claim a free pass</a><a href="/my-pass/">Open my wallet</a><a href="#pass-tiers">Compare tiers</a></div></section>${renderPremiere(page.premiere)}<section class="pass-drop" aria-labelledby="pass-drop-title">
+      <section class="visitor-intro"><h2>Your pass. Your place in the story.</h2><p>A Trap Pass gives you a permanent holder identity and a wallet of collectible releases. Claim the current free release, or open your existing wallet. Use the same email to keep your number and earlier passes.</p><p>Free: holder identity and collectible. Cash For Trash: monthly paid archive clips. Handy Sass: physical pass, lifetime paid status and monthly clips.</p><div class="visitor-actions"><a href="#claim">Claim a free pass</a><a href="/my-pass/">Open my wallet</a><a href="#pass-tiers">Compare tiers</a></div></section><section class="pass-drop" aria-labelledby="pass-drop-title">
         <div class="container pass-drop-layout">
           <div class="pass-drop-copy">
             <span class="pass-drop-stamp">${esc(wave.eyebrow)}</span>
             <p class="eyebrow">THE NEXT CHAPTER / TRAP PASS</p>
-            <h1 id="pass-drop-title">UNPLUG <span>&amp; BECOME</span> <em>SLUG.</em></h1>
+            <h1 id="pass-drop-title">${esc(wave.titleA || "")} <span>${esc(wave.titleB || "")}</span> <em>${esc(wave.titleC || "")}</em></h1>
             <p class="pass-drop-intro">${esc(wave.body)}</p>
             <div class="cta-row">${button("Explore the passes", "#pass-editions", true)}${button("Open my wallet", "/my-pass/")}</div>
             <blockquote>${esc(wave.quote)}</blockquote>
             <a class="pass-archive-link" href="#pass-history">Every wave leaves a mark. Explore the archive ↗</a>
           </div>
-          <div class="pass-drop-art" aria-label="Gen 2 Wave 2 Trap Pass artwork">
+          <div class="pass-drop-art" aria-label="${attr(wave.label || "Current")} Trap Pass artwork">
             ${(wave.editions || []).map((edition, index) => passEditionAction(edition, `pass-drop-card pass-drop-card-${index + 1}`, `<img src="${attr(edition.imageSrc)}" alt="${attr(edition.imageAlt)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="eager"'} /><span data-checkout-label>${esc(edition.label)}${edition.price ? ` · ${esc(edition.price)} · Checkout` : ' ↗'}</span>`, edition.checkoutProduct ? `Buy paid digital pass — ${edition.price}` : `Add ${edition.label} to my wallet`)).join("")}
           </div>
         </div>
       </section>
-      <div class="pass-drop-ticker" aria-label="Welcome to the dirt show"><span>GEN 2 / WAVE 2</span><span>WELCOME TO THE DIRT SHOW</span><span>UNPLUG & BECOME SLUG</span></div>
+      <div class="pass-drop-ticker" aria-label="Welcome to the dirt show"><span>${esc(wave.eyebrow)}</span><span>WELCOME TO THE DIRT SHOW</span><span>${esc(wave.headline)}</span></div>
       <section class="section pass-editions" id="pass-editions">
         <div class="container">
-          <div class="pass-section-heading"><div><span class="eyebrow">THE WAVE 2 COLLECTION</span><h2>TWO FACES.<br />SAME DIRT SHOW.</h2></div><p>Claim the regular pass for free or choose the paid membership. Your holder identity stays yours, whichever tier you choose.</p></div>
+          <div class="pass-section-heading"><div><span class="eyebrow">THE ${esc(String(wave.shortLabel || "").toUpperCase())} COLLECTION</span><h2>TWO FACES.<br />SAME DIRT SHOW.</h2></div><p>Claim the regular pass for free or choose the paid membership. Your holder identity stays yours, whichever tier you choose.</p></div>
           <div class="pass-edition-grid">
-            ${(wave.editions || []).map((edition, index) => `<article class="pass-edition">${passEditionAction(edition, 'pass-edition-art', `<img src="${attr(edition.imageSrc)}" alt="${attr(edition.imageAlt)}" loading="lazy" />${edition.checkoutProduct ? `<span data-checkout-label>Continue to Stripe · ${esc(edition.price)}</span>` : ''}`, edition.checkoutProduct ? `Checkout paid digital pass — ${edition.price}` : `Add ${edition.label} to my wallet`)}<div class="pass-edition-caption"><span class="pass-edition-number">0${index + 1}</span><div><span class="eyebrow">GEN 2 / WAVE 2</span><h3>${esc(edition.label)}</h3>${edition.price ? `<p class="small-note">Cash For Trash · ${esc(edition.price)}</p>` : ''}</div>${passEditionAction(edition, 'pass-edition-arrow', '<span data-checkout-label>↗</span>', edition.checkoutProduct ? `Open Stripe checkout — ${edition.price}` : `Add new pass to my wallet`)}</div></article>`).join("")}
+            ${(wave.editions || []).map((edition, index) => `<article class="pass-edition">${passEditionAction(edition, 'pass-edition-art', `<img src="${attr(edition.imageSrc)}" alt="${attr(edition.imageAlt)}" loading="lazy" />${edition.checkoutProduct ? `<span data-checkout-label>Continue to Stripe · ${esc(edition.price)}</span>` : ''}`, edition.checkoutProduct ? `Checkout paid digital pass — ${edition.price}` : `Add ${edition.label} to my wallet`)}<div class="pass-edition-caption"><span class="pass-edition-number">0${index + 1}</span><div><span class="eyebrow">${esc(wave.eyebrow)}</span><h3>${esc(edition.label)}</h3>${edition.price ? `<p class="small-note">Cash For Trash · ${esc(edition.price)}</p>` : ''}</div>${passEditionAction(edition, 'pass-edition-arrow', '<span data-checkout-label>↗</span>', edition.checkoutProduct ? `Open Stripe checkout — ${edition.price}` : `Add new pass to my wallet`)}</div></article>`).join("")}
           </div>
           <p class="checkout-status" data-checkout-status role="status"></p>
         </div>
       </section>
+      ${renderPremiere(page.premiere)}
       <section class="section compact pass-identity">
         <div class="container panel">${sectionHeader(page.whatIs)}</div>
       </section>
@@ -798,7 +799,7 @@
                 <input type="checkbox" name="publicProfileEnabled" value="1" />
                 <span><strong>Enable my public holder profile</strong><small>Shows only your Trap identity, holder ID, entry wave, tier, member-since date, featured pass, and selected public Threads.</small></span>
               </label>` : ""}
-              <button class="button primary" type="submit">Add Wave 2 to my wallet</button>
+              <button class="button primary" type="submit">Add ${esc(wave.shortLabel || "this wave")} to my wallet</button>
               <p class="small-note">${esc(page.claimForm?.privacyNote || "")}</p>
             </form>` : `<div class="notice active">Free Trap Pass claims are opening soon.</div>`}
             <div class="notice" data-claim-output></div>
@@ -1508,7 +1509,8 @@
           const copyButton = `<button class="button" type="button" data-copy-value="${attr(passId)}">${esc(actions.copyPassId || "Copy Holder ID")}</button>`;
           const validationButton = button(forms.verifyPass || "Check Your Pass", `/check-pass/?serial=${encodeURIComponent(cardSerial)}`, true);
           output.className = "notice active";
-          output.innerHTML = `<strong>${esc(result.existed ? "Wave 2 saved in your wallet." : "Wave 2 added to your wallet.")}</strong><p>${esc(`${passId} / ${cardSerial}`)}</p><div class="cta-row">${button("Open my wallet", "/my-pass/", true)}${validationButton}${copyButton}</div>`;
+          const dropLabel = content.trapPassContent?.currentDrop?.shortLabel || "Your pass";
+          output.innerHTML = `<strong>${esc(result.existed ? `${dropLabel} saved in your wallet.` : `${dropLabel} added to your wallet.`)}</strong><p>${esc(`${passId} / ${cardSerial}`)}</p><div class="cta-row">${button("Open my wallet", "/my-pass/", true)}${validationButton}${copyButton}</div>`;
           wireCopyButtons();
           refreshNav();
         } else {

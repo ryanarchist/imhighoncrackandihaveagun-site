@@ -14,21 +14,40 @@ const CURRENT_RELEASE = {
   backPlaceholder: "IHOCAIHAG TRAP PASS / NO BRAKES"
 };
 
-const NEW_RELEASE = {
-  id: "gen-2-wave-2-unplug-become-slug", name: "Unplug & Become Slug",
-  generation: 2, waveNumber: 2, prefix: "SLUG",
-  frontArtwork: "/assets/trap-house/trap-pass-gen2-wave2-photographic.png"
-};
+// Collectible releases added on top of the base holder pass, newest first.
+// Only `claimable` releases can be added; older ones stay in wallets that already hold them.
+const COLLECTIBLE_RELEASES = [
+  {
+    id: "gen-2-wave-3-loops-scoops-mental-nukes", name: "Loops, Scoops and Mental Nukes",
+    generation: 2, waveNumber: 3, prefix: "LSMN", claimable: true,
+    frontArtwork: "/assets/trap-house/trap-pass-gen2-wave3-regular.jpg",
+    backPlaceholder: "LOOPS, SCOOPS AND MENTAL NUKES / GEN 2 WAVE 3"
+  },
+  {
+    id: "gen-2-wave-2-unplug-become-slug", name: "Unplug & Become Slug",
+    generation: 2, waveNumber: 2, prefix: "SLUG", claimable: false,
+    frontArtwork: "/assets/trap-house/trap-pass-gen2-wave2-photographic.png",
+    backPlaceholder: "UNPLUG & BECOME SLUG / GEN 2 WAVE 2"
+  }
+];
+const COLLECTIBLE_PREFIXES = COLLECTIBLE_RELEASES.map((release) => release.prefix);
+const COLLECTIBLE_SERIAL = new RegExp(`^(?:${COLLECTIBLE_PREFIXES.join("|")})-`, "i");
+// Anyone created after this who never claimed Wave 2 entered with Wave 3. Override with TRAP_PASS_WAVE3_OPENS_AT.
+const WAVE_3_OPENS_AT = process.env.TRAP_PASS_WAVE3_OPENS_AT || "2026-12-22T01:00:00Z";
 
-async function addRelease(pass) {
+function claimableRelease(releaseId) {
+  return COLLECTIBLE_RELEASES.find((release) => release.claimable && release.id === releaseId) || null;
+}
+
+async function addRelease(pass, release) {
   const config = supabaseServerConfig();
   for (let attempt = 0; attempt < 3; attempt++) {
     const metadata = pass.future_unlock_data || {};
     const claims = metadata.collectibleReleases || {};
-    if (claims[NEW_RELEASE.id]) return pass;
+    if (claims[release.id]) return pass;
     const response = await fetch(`${config.url}/rest/v1/trap_passes?trap_pass_id=eq.${encodeURIComponent(pass.trap_pass_id)}&updated_at=eq.${encodeURIComponent(pass.updated_at)}`, {
       method: "PATCH", headers: { apikey: config.key, Authorization: `Bearer ${config.key}`, "Content-Type": "application/json", Prefer: "return=representation" },
-      body: JSON.stringify({ future_unlock_data: { ...metadata, collectibleReleases: { ...claims, [NEW_RELEASE.id]: { claimedAt: new Date().toISOString() } } }, updated_at: new Date().toISOString() })
+      body: JSON.stringify({ future_unlock_data: { ...metadata, collectibleReleases: { ...claims, [release.id]: { claimedAt: new Date().toISOString() } } }, updated_at: new Date().toISOString() })
     });
     if (!response.ok) throw new Error("release_save_failed");
     const rows = await response.json();
@@ -108,7 +127,7 @@ function legacyLiveLookupQuery(value) {
   const clean = normalizeSerial(value);
   const holderMatch = clean.match(/^TP-(\d{4,})$/);
   if (holderMatch) return holderNumberToLegacyLivePassId(Number(holderMatch[1]));
-  const cardMatch = clean.match(/^(?:NB|SLUG)-(\d{4,})(?:-R[2-9]\d*)?$/);
+  const cardMatch = clean.match(new RegExp(`^(?:NB|${COLLECTIBLE_PREFIXES.join("|")})-(\\d{4,})(?:-R[2-9]\\d*)?$`));
   if (cardMatch) return holderNumberToLegacyLivePassId(Number(cardMatch[1]));
   return clean;
 }
@@ -256,6 +275,14 @@ function dedupeCards(cards) {
   });
 }
 
+function entryWaveName(freePass) {
+  const created = Date.parse(freePass?.created_at || "");
+  const wave3 = Date.parse(WAVE_3_OPENS_AT);
+  const heldWave2 = Boolean(freePass?.future_unlock_data?.collectibleReleases?.["gen-2-wave-2-unplug-become-slug"]);
+  if (Number.isFinite(created) && Number.isFinite(wave3) && created >= wave3 && !heldWave2) return COLLECTIBLE_RELEASES[0].name;
+  return CURRENT_RELEASE.name;
+}
+
 async function walletFromRecords(freePass, entitlements) {
   const catalog = await loadCatalog();
   const cleanEntitlements = entitlements.filter((item) => {
@@ -269,14 +296,16 @@ async function walletFromRecords(freePass, entitlements) {
   const tier = tierFromEntitlements(cleanEntitlements);
   const freeCard = freePass ? freeCardFromPass(freePass) : null;
   const paidCards = cleanEntitlements.map((item) => stripeCardFromEntitlement(catalog, item));
-  const claimed = Boolean(freePass?.future_unlock_data?.collectibleReleases?.[NEW_RELEASE.id]);
-  const newCard = claimed ? {
-    ...NEW_RELEASE, waveId: NEW_RELEASE.id, waveName: NEW_RELEASE.name,
-    cardSerial: `${NEW_RELEASE.prefix}-${String(holderNumber).padStart(4, "0")}`,
+  const claims = freePass?.future_unlock_data?.collectibleReleases || {};
+  const collectibleCards = COLLECTIBLE_RELEASES.filter((release) => claims[release.id]).map((release) => ({
+    id: release.id, name: release.name, generation: release.generation, waveNumber: release.waveNumber,
+    prefix: release.prefix, frontArtwork: release.frontArtwork,
+    waveId: release.id, waveName: release.name,
+    cardSerial: `${release.prefix}-${String(holderNumber).padStart(4, "0")}`,
     status: freePass.status || "active", backArtwork: "",
-    backPlaceholder: "UNPLUG & BECOME SLUG / GEN 2 WAVE 2"
-  } : null;
-  const cards = dedupeCards([newCard, ...paidCards, freeCard].filter(Boolean));
+    backPlaceholder: release.backPlaceholder
+  }));
+  const cards = dedupeCards([...collectibleCards, ...paidCards, freeCard].filter(Boolean));
   const timestamp = freePass?.created_at || cleanEntitlements[0]?.created_at || new Date().toISOString();
   const trapIdentity = String(freePass?.display_name || "").trim();
 
@@ -286,8 +315,8 @@ async function walletFromRecords(freePass, entitlements) {
     sourceSerialNumber: freePass?.serial_number || null,
     trapIdentity,
     displayIdentity: trapIdentity || formatHolderId(holderNumber),
-    originalEntryWave: CURRENT_RELEASE.name,
-    originalEntryWaveLabel: CURRENT_RELEASE.name,
+    originalEntryWave: entryWaveName(freePass),
+    originalEntryWaveLabel: entryWaveName(freePass),
     currentTierId: tier.id,
     currentTierLabel: tier.label,
     currentTierPublicLabel: tier.publicLabel,
@@ -295,7 +324,9 @@ async function walletFromRecords(freePass, entitlements) {
     publicProfileEnabled: false,
     publicProfileUrl: "",
     selectedPublicThreadSlugs: Array.isArray(freePass?.thread_keys) ? freePass.thread_keys : [],
-    availableReleases: freePass && freePass.status === "active" && !claimed ? [NEW_RELEASE] : [],
+    availableReleases: freePass && freePass.status === "active"
+      ? COLLECTIBLE_RELEASES.filter((release) => release.claimable && !claims[release.id])
+      : [],
     cards,
     featuredPass: cards[0] || null,
     fullWalletAvailable: false,
@@ -324,12 +355,13 @@ module.exports = async function handler(req, res) {
     let freePass = await findFreePass(query).catch(() => null);
     const entitlements = await findStripeEntitlements(freePass?.email_normalized || query).catch(() => []);
     if (body.action === "claim-release") {
-      if (req.method !== "POST" || body.releaseId !== NEW_RELEASE.id) return sendJson(res, 400, { error: "release_unavailable" });
+      const release = claimableRelease(body.releaseId);
+      if (req.method !== "POST" || !release) return sendJson(res, 400, { error: "release_unavailable" });
       if (!freePass || freePass.status !== "active") return sendJson(res, 400, { error: "Claim your free holder pass first, then add this release." });
-      freePass = await addRelease(freePass);
+      freePass = await addRelease(freePass, release);
     }
     const wallet = await walletFromRecords(freePass, entitlements);
-    const matchedWallet = /^SLUG-/i.test(query) && !wallet?.cards?.some((card) => card.cardSerial === normalizeSerial(query)) ? null : wallet;
+    const matchedWallet = COLLECTIBLE_SERIAL.test(query) && !wallet?.cards?.some((card) => card.cardSerial === normalizeSerial(query)) ? null : wallet;
     return sendJson(res, 200, { ok: true, found: Boolean(matchedWallet), wallet: matchedWallet });
   } catch (error) {
     const status = error.message === "request_body_too_large" ? 413 : 500;

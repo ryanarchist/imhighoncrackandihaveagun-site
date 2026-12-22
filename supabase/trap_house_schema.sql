@@ -289,18 +289,12 @@ begin
   limit 1;
 
   if found then
-    update public.trap_passes
-       set display_name = coalesce(nullif(public.trap_house_clean_text(p_display_name, 80), ''), existing.display_name),
-           discord_username = coalesce(nullif(public.trap_house_clean_text(p_discord_username, 80), ''), existing.discord_username),
-           wallet_address = coalesce(nullif(public.trap_house_clean_text(p_wallet_address, 120), ''), existing.wallet_address),
-           thread_keys = clean_threads
-     where id = existing.id
-     returning * into saved;
-
+    -- 2026-12-21: a public claim never edits an existing holder. Anyone who knows
+    -- an email could otherwise rename that holder or change their Discord name.
     return jsonb_build_object(
       'ok', true,
       'existed', true,
-      'pass', public.trap_house_public_pass(saved)
+      'pass', public.trap_house_public_pass(existing)
     );
   end if;
 

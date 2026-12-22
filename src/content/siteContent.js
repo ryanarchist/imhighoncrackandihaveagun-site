@@ -450,7 +450,7 @@
         map: { title: `Thread Map | ${projectShortName}`, description: mapDescription, canonicalUrl: `${siteUrl}/map/`, ogImage: asset("thread-map-interactive-approved.png"), twitterImage: asset("thread-map-interactive-approved.png") },
         "january-22": { title: `January 22 | ${projectShortName}`, description: january22Description, canonicalUrl: `${siteUrl}/map/january-22/` },
         drops: { title: `Ryans Room | ${projectShortName}`, description: dropsDescription, canonicalUrl: `${siteUrl}/room/`, ogImage: asset("official-drops-approved.png"), twitterImage: asset("official-drops-approved.png") },
-        "trap-pass": { title: `Gen 2 Wave 2 — Unplug & Become Slug | Trap Pass`, description: "Discover the regular and paid Gen 2 Wave 2 Trap Pass editions, membership options, and the release archive.", canonicalUrl: `${siteUrl}/trap-pass/`, ogImage: asset("trap-pass-gen2-wave2-photographic.png") },
+        "trap-pass": { title: `Gen 2 Wave 3 — Loops, Scoops and Mental Nukes | Trap Pass`, description: "Claim the Gen 2 Wave 3 Trap Pass free, or go Cash for Trash for the gold edition. Membership options and the release archive.", canonicalUrl: `${siteUrl}/trap-pass/`, ogImage: asset("trap-pass-gen2-wave3-regular.jpg") },
         "trap-house": { title: `Trap House | ${projectShortName}`, description: "Where WE come together, talk back, and build whatever we decide is worth building.", canonicalUrl: `${siteUrl}/trap-house/` },
         store: { title: `Store | ${projectShortName}`, description: storeDescription, canonicalUrl: `${siteUrl}/store/`, ogImage: asset("home-store-approved.png"), twitterImage: asset("home-store-approved.png") },
         about: { title: `About | ${projectShortName}`, description: "This is not a recovery commercial.", canonicalUrl: `${siteUrl}/about/` },
@@ -855,6 +855,22 @@
     },
 
     trapPassContent: {
+      // Gen 2 Wave 3 drop, 2026-12-21. Art: Ryan's G2-W3 card; Cash for Trash = gold-bar edition.
+      currentDrop: {
+        eyebrow: "GEN 2 / WAVE 3",
+        label: "Gen 2 Wave 3",
+        shortLabel: "Wave 3",
+        headline: "LOOPS, SCOOPS AND MENTAL NUKES",
+        titleA: "LOOPS,",
+        titleB: "SCOOPS AND",
+        titleC: "MENTAL NUKES.",
+        body: "The newest Trap Pass. Claim the regular edition free, or go Cash for Trash for the gold edition. Your holder number and first wave stay yours.",
+        quote: "What happens when the threads we find are not ones we can easily define? Ask yourself, is it of my design?",
+        editions: [
+          { label: "Regular pass", imageSrc: asset("trap-pass-gen2-wave3-regular.jpg"), imageAlt: "Regular Gen 2 Wave 3 Loops, Scoops and Mental Nukes Trap Pass: a blister pack holding Ryan, an infinity loop, a scoop holding the Earth and a brain mushroom cloud" },
+          { label: "Paid pass", checkoutProduct: "cash_for_trash_monthly", price: "$4.99/month", imageSrc: asset("trap-pass-gen2-wave3-cash-for-trash-gold.jpg"), imageAlt: "Cash for Trash Gen 2 Wave 3 Trap Pass as a solid gold bar with a light dusting of sugar" }
+        ]
+      },
       waveTwo: {
         eyebrow: "GEN 2 / WAVE 2",
         headline: "UNPLUG & BECOME SLUG",

@@ -702,8 +702,8 @@
 
     const pass = data?.pass || data?.[0]?.pass || null;
     if (!pass) throw new Error("Trap Pass claim did not return a pass.");
-    const wallet = await lookupServerWalletAsync(pass.trap_pass_id, { action: "claim-release", releaseId: "gen-2-wave-2-unplug-become-slug" });
-    if (!wallet) throw new Error("Your holder pass is saved. Open your wallet to retry adding Wave 2.");
+    const wallet = await lookupServerWalletAsync(pass.trap_pass_id, { action: "claim-release", releaseId: passConfig.dropReleaseId });
+    if (!wallet) throw new Error("Your holder pass is saved. Open your wallet to retry adding the new wave.");
     savePublicWalletSession(wallet);
     return {
       ...data,
@@ -794,7 +794,7 @@
   async function claimHolderAsync(input = {}) {
     if (isLocalReviewHost()) {
       const result = claimHolderLocal(input);
-      result.wallet = await claimNewReleaseAsync("gen-2-wave-2-unplug-become-slug").catch((error) => {
+      result.wallet = await claimNewReleaseAsync(passConfig.dropReleaseId).catch((error) => {
         if (error.message === "This release is already in your wallet.") return result.wallet;
         throw error;
       });
