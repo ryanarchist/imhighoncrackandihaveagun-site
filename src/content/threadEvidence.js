@@ -82,7 +82,7 @@
         e(`Jan 22, about 5:00 AM`, "The flag", "I believe she’s talking to me through it. “You don’t have to prove shit to me.”")
       ],
       crossings: [
-        x("love-found", "On tape, I say Ellie’s chain runs through my niece. On the map, these two are tied straight to each other."),
+        x("love-found", "My niece is named after Ellie, because she and my sister were close friends. On tape, I say Ellie’s chain runs through her."),
         x("how-a-home-can-hurt-or-heal", "She came back, I thought, to the window of my room."),
         x("roaring-rivers-silent-seas", "In my state of mind, the plan for Palestine was her idea.")
       ]
@@ -94,7 +94,7 @@
         e(`Jan 22, 12:43 AM`, "Too much for a baby to carry", "By now I believe she’s saved the world. The love was real. The job I gave her wasn’t hers.")
       ],
       crossings: [
-        x("love-lost", "One person gone and one brand new, holding the same thread."),
+        x("love-lost", "My niece is named after Ellie. One person gone and one brand new, holding the same thread."),
         x("the-shape-we-see-ourself", "“I’m a good person,” I said, and she was in the same breath."),
         x("roaring-rivers-silent-seas", "I tied her innocence to the thing I believed most.")
       ]
@@ -125,13 +125,13 @@
     },
     intro: "Read it top to bottom. The tags show which threads were pulling on me at that moment. Tap one to follow it.",
     moments: [
-      { day: "January 21", time: "3 AM", title: "A stupid picture", body: "I hadn’t slept, and I’d given up. I asked an AI for a funny wallpaper. What it made was so dumb I couldn’t stop laughing, and the laugh got me to morning.", threads: ["the-shape-we-see-ourself", "systems-of-rigid-design"] },
+      { day: "January 21", time: "3 AM", title: "A stupid picture", body: "I hadn’t slept, and I’d given up. I asked an AI for a funny wallpaper. What it made was so fucking dumb I couldn’t stop laughing, and the laugh got me to morning.", threads: ["the-shape-we-see-ourself", "systems-of-rigid-design"] },
       { day: "January 21", time: "8:39 AM", title: "The best day of my life", body: "Driving to class, I felt free. I gave my dealer five minutes, then turned the car around and called it the best day of my life. A few minutes later I went back.", threads: ["craving-the-chase-for-comfort", "the-ticking-of-time"] },
-      { day: "January 21", time: "11:13 AM", title: "A reason", body: "My girlfriend Ellie died in 2022. I decided that if a video of mine saved even one person, then she’d have saved someone. I had a baby niece I thought was an angel. In my head, the two of them were working together.", threads: ["love-lost", "love-found"], image: "/assets/trap-house/thread-07-love-lost.png", imageAlt: "Ryan and Ellie standing together beside a tree" },
-      { day: "January 21", time: "11:17 PM", title: "The post", body: "I put it on TikTok. I believed that if it went viral, it would start a chain that ended with Palestine being free. An hour later it had zero views and one kind comment.", threads: ["roaring-rivers-silent-seas", "systems-of-rigid-design"] },
+      { day: "January 21", time: "11:13 AM", title: "A reason", body: "My girlfriend Ellie died in 2022. My baby niece is named after her, because Ellie and my sister were close friends. I decided that if a video of mine saved even one person, then Ellie saved them. And I thought my niece was a literal angel. In my head, the two of them were working together.", threads: ["love-lost", "love-found"], image: "/assets/trap-house/thread-07-love-lost.png", imageAlt: "Ryan and Ellie standing together beside a tree" },
+      { day: "January 21", time: "11:17 PM", title: "The post", body: "I put it on TikTok. I believed that if it went viral, it would start a chain that ended with Palestine being free. An hour later almost nobody had seen it. One stranger left a kind comment.", threads: ["roaring-rivers-silent-seas", "systems-of-rigid-design"] },
       { day: "January 22", time: "4:45 AM", title: "The flag", body: "I’d barely slept in days. I believed Ellie was talking to me through a flag in my window. I left the house planning to post one more video and end my life.", threads: ["love-lost", "how-a-home-can-hurt-or-heal"], heavy: true },
-      { day: "January 22", time: "6:50 AM", title: "The stranger", body: ["A man who’d just been kicked out of his house walked by. I asked him one thing: would you free Palestine?", "He said no. I started to walk away. Then he stopped me, asked what I meant, and said yes.", "That’s why I’m here."], threads: ["infinite-interactions", "roaring-rivers-silent-seas"], turn: true },
-      { day: "The days after", time: "", title: "Still here", body: "I ended up in a hospital, and I came out alive into a snowstorm. This project is what I did next.", threads: [] }
+      { day: "January 22", time: "6:50 AM", title: "The stranger", body: ["A man who’d just been kicked out of his house walked by. I asked him one thing: would you free Palestine?", "He said no. I started to walk away. Then he stopped me, asked what I meant, and said yes.", "Fast forward 20 minutes and we’re both smoking crack in an empty store, me in my boxers, trying to explain the past 48 hours without triggering his apparently much more severe crack-induced psychosis."], threads: ["infinite-interactions", "roaring-rivers-silent-seas", "craving-the-chase-for-comfort"], turn: true },
+      { day: "The days after", time: "", title: "Still here", body: "I ended up in the psych ward. I signed myself out after midnight, in a snowstorm, and made my way to the unheated basement of a trap house, where I tried to skin an electric cable with a fork so I could fashion a way to smoke crack.", threads: [] }
     ],
     threadsTitle: "The nine threads, in plain words",
     threadsIntro: "They’d been pulling on me for years. That day they all pulled at once.",
