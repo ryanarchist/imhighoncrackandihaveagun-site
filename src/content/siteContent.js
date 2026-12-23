@@ -47,7 +47,7 @@
   const storeDescription = "Official books, documentary access, apparel, and Trap Pass releases connected to the project.";
   const oc80JerseyDescription =
     "The official GEN 2 WAVE 1 Trap Pass release: the OC #80 IHOCAIHAG Basketball Jersey. Only 80 will ever be made\u201440 Teal Home and 40 White Away. Each new Trap Pass wave unlocks one exclusive merch drop, and this is the first. Built from breathable athletic mesh with distressed chalk graphics, a stamped #80 badge, \u201cNOTHING BEATS AN ORIGINAL\u201d back design, custom neck label and stitched hem patch. Once all 80 are gone, this wave is closed.";
-  const january22Description = "January 22 is the blast crater where all nine foundational threads became visible at once.";
+  const january22Description = "The best day of my life ran straight into the worst. Nine threads had been pulling on me for years. That night they all pulled at once.";
   const archiveTags = ["addiction", "psychosis", "grief", "cats", "home", "money", "platforms", "driving", "crack", "Palestine", "writing", "recovery", "love"];
   const threadDefinition = [
     "Imagine reality as an invisible field of microscopic and massive threads—floating, interacting, pulling, tangling, constricting, stretching, and weaving through one another.",
@@ -157,7 +157,7 @@
         "Someone permanent can suddenly disappear.",
         "One interaction can rearrange everything that follows."
       ],
-      january22: "At around 4:00 in the morning, while on my way to post the video and end my life, I stopped a random person on the street and asked whether they would free Palestine.",
+      january22: "At around 6:50 in the morning, while on my way to post the video and end my life, I stopped a random person on the street and asked whether they would free Palestine.",
       sixYearLayer: [
         "The people I met during those years—and many of the people you will eventually meet through interviews—became some of my closest friends.",
         "The bonds formed in that world could become incredibly deep, incredibly fast.",
@@ -276,7 +276,7 @@
         "Love may be the thread with the greatest ability to expand, tighten, redirect, and reorganize everything around it.",
         "A new source of love can alter every other thread a person carries."
       ],
-      january22: "In my state of mind that night, I recognized my niece Eliana as a literal angel whose purity and innocence became connected to the belief that Palestine would be freed as long as I wrote her name on a piece of paper.",
+      january22: "In my state of mind that night, I recognized my niece as a literal angel whose purity and innocence became connected to the belief that Palestine would be freed as long as I wrote her name on a piece of paper.",
       sixYearLayer: [
         "Over time, I found a place inside myself that learned to recognize and return the same kinds of energy I received from the outside world.",
         "Love stopped being only something I had lost.",
@@ -324,7 +324,8 @@
     buttonHref: `/threads/${thread.slug}/?v=20260717-12`,
     relatedThreadSlugs: [],
     tags: [],
-    evidenceItems: [],
+    evidenceItems: window.IHOCAIHAGThreadEvidence?.[thread.slug]?.evidence || [],
+    crossings: window.IHOCAIHAGThreadEvidence?.[thread.slug]?.crossings || [],
     relatedDrops: [],
     heroImage: thread.heroImage || null,
     cardImage: null
@@ -815,10 +816,12 @@
         eyebrow: "January 22 / Blast Crater",
         headline: "January 22",
         body: january22Description,
-        ctaPrimaryLabel: "Back To Map",
-        ctaPrimaryHref: "/map/",
-        imageSrc: asset("pink-notebook-desk.png"),
-        imageAlt: "January 22 feature image slot"
+        ctaPrimaryLabel: "Read what happened",
+        ctaPrimaryHref: "#story",
+        ctaSecondaryLabel: "Thread Map",
+        ctaSecondaryHref: "/map/",
+        imageSrc: asset("threads-page-approved.png"),
+        imageAlt: "Notebooks, photographs and project objects spread across a floor"
       },
       manifestations: foundationalThreads.map((thread) => ({
         number: thread.number,
@@ -850,7 +853,7 @@
         relatedTags: "Related Tags",
         relatedDrops: "Related Drops"
       },
-      evidenceIntro: "Archive evidence will appear with a thread when it has been reviewed and cleared for publication.",
+      evidenceIntro: "Notes from recordings in the archive. The clips themselves aren’t public yet.",
       threads: foundationalThreads
     },
 

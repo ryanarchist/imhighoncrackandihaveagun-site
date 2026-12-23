@@ -548,11 +548,6 @@
         </div>
       </section>
       <section class="section compact">
-        <div class="container grid thread-grid">
-          ${(page.originPanel?.manifestations || []).map(renderManifestationCard).join("")}
-        </div>
-      </section>
-      <section class="section compact">
         <div class="container panel">
           ${sectionHeader(page.evidenceConnection)}
           <div class="tag-row">${(page.evidenceConnection?.types || []).map((type) => `<span class="tag">${esc(type)}</span>`).join("")}</div>
@@ -561,22 +556,50 @@
     `;
   }
 
+  function threadTag(slug) {
+    const thread = findThread(slug);
+    return thread ? `<a class="j22-tag" href="/threads/${attr(slug)}/"><span>${esc(thread.number)}</span>${esc(thread.title)}</a>` : "";
+  }
+
   function renderJanuary22() {
     const page = content.january22Content || {};
+    const day = window.IHOCAIHAGJanuary22 || {};
+    const threads = content.threadContent?.threads || [];
     return `
-      ${renderHero(page.hero)}<section class="visitor-intro"><h2>Why January 22 matters</h2><p>January 22 is the crisis and explosion event Ryan returns to throughout this project. The material below connects his account with the threads he uses to understand it. These are recorded experiences and interpretations, not independent proof of every belief held at the time.</p></section>
-      <section class="section compact">
-        <div class="container grid thread-grid">
-          ${(page.manifestations || []).map(renderManifestationCard).join("")}
+      ${renderHero(page.hero)}
+      <section class="section compact j22" id="story">
+        <div class="container j22-wrap">
+          <p class="j22-care">${esc(day.care || "")}</p>
+          ${day.letter ? `
+            <figure class="j22-letter">
+              <img src="${attr(day.letter.image)}" alt="${attr(day.letter.alt)}" />
+              <figcaption><blockquote>\u201c${esc(day.letter.words)}<span aria-hidden="true">\u2014</span>\u201d</blockquote><p>${esc(day.letter.caption)}</p></figcaption>
+            </figure>` : ""}
+          <h2>What happened</h2>
+          <p class="section-copy">${esc(day.intro || "")}</p>
+          <ol class="j22-line">
+            ${(day.moments || []).map((m) => `
+              <li class="j22-moment${m.heavy ? " is-heavy" : ""}${m.turn ? " is-turn" : ""}">
+                <p class="j22-when">${m.time ? `<strong>${esc(m.time)}</strong> ` : ""}${esc(m.day)}</p>
+                <h3>${esc(m.title)}</h3>
+                ${m.image ? `<img src="${attr(m.image)}" alt="${attr(m.imageAlt || "")}" loading="lazy" />` : ""}
+                ${copyBlock(m.body)}
+                ${(m.threads || []).length ? `<div class="j22-tags">${m.threads.map(threadTag).join("")}</div>` : ""}
+              </li>`).join("")}
+          </ol>
+          <p class="j22-note">${esc(day.note || "")}</p>
+          <div class="cta-row">${button("Watch Mini Doc 2", "/watch/#mini-doc-2", true)}${button("Open the Thread Map", "/map/")}</div>
         </div>
       </section>
-      ${(page.missingSections || []).length ? `
-        <section class="section compact">
-          <div class="container grid card-grid">
-            ${page.missingSections.map(evidenceCard).join("")}
-          </div>
-        </section>
-      ` : ""}
+      <section class="section compact j22">
+        <div class="container j22-wrap">
+          <h2>${esc(day.threadsTitle || "The nine threads")}</h2>
+          <p class="section-copy">${esc(day.threadsIntro || "")}</p>
+          <ul class="j22-nine">
+            ${threads.map((t) => `<li><a href="/threads/${attr(t.slug)}/"><span class="j22-num">${esc(t.number)}</span><strong>${esc(day.plain?.[t.slug] || t.title)}</strong><em>${esc(t.title)}</em></a></li>`).join("")}
+          </ul>
+        </div>
+      </section>
     `;
   }
 
@@ -668,28 +691,38 @@
           </article>
         </div>
       </section>
-      <section class="section compact">
-        <div class="container two-column">
-          <article class="panel">
-            ${eyebrowMarkup(labels.january22 || "January 22", "January 22")}
-            <h2>January 22</h2><p class="section-copy">January 22, 2026 sits within the late-January crisis documented in this project. The thread readings connect that recorded period to grief, addiction and altered perception. They describe experience and interpretation, not independent proof of beliefs held at the time.</p>
-            ${copyBlock(thread.january22, "section-copy")}
-          </article>
-          <article class="panel">
-            ${eyebrowMarkup(labels.sixYearLayer || "Six-Year Layer", "Six-Year Layer")}
-            <h2>Six-Year Layer</h2>
-            ${copyBlock(thread.sixYearLayer, "section-copy")}
-          </article>
+      <section class="section compact j22">
+        <div class="container panel">
+          <h2>On January 22</h2>
+          <blockquote class="j22-quote">${copyBlock(thread.january22)}</blockquote>
+          ${(thread.evidenceItems || []).length ? `
+            <ol class="j22-line is-short">
+              ${thread.evidenceItems.map((m) => `
+                <li class="j22-moment">
+                  <p class="j22-when">${esc(m.label)}</p>
+                  <h3>${esc(m.headline)}</h3>
+                  ${copyBlock(m.body)}
+                </li>`).join("")}
+            </ol>` : ""}
+          <p class="j22-note">${esc(window.IHOCAIHAGJanuary22?.note || "")}</p>
+          <div class="cta-row">${button("See the whole day", "/map/january-22/", true)}</div>
         </div>
       </section>
-      ${(thread.evidenceItems || []).length || (thread.relatedThreadSlugs || []).length ? `
-        <section class="section compact">
-          <div class="container two-column">
-            ${(thread.evidenceItems || []).length ? `<article class="panel">${eyebrowMarkup(labels.evidence || "Evidence", "Evidence")}<h2>Evidence</h2><div class="grid card-grid">${thread.evidenceItems.map(evidenceCard).join("")}</div></article>` : ""}
-            ${(thread.relatedThreadSlugs || []).length ? `<article class="panel">${eyebrowMarkup(labels.crosses || "Threads It Crosses", "Threads It Crosses")}<h2>Threads It Crosses</h2><div class="tag-row">${thread.relatedThreadSlugs.map((slug) => `<a class="tag" href="/threads/${attr(slug)}/">${esc(findThread(slug)?.title || slug)}</a>`).join("")}</div></article>` : ""}
-          </div>
-        </section>
-      ` : ""}
+      <section class="section compact j22">
+        <div class="container two-column">
+          <article class="panel">
+            <h2>Across six years</h2>
+            ${copyBlock(thread.sixYearLayer, "section-copy")}
+          </article>
+          ${(thread.crossings || []).length ? `
+            <article class="panel">
+              <h2>Threads it crosses</h2>
+              <ul class="j22-crosses">
+                ${thread.crossings.map((c) => `<li>${threadTag(c.slug)}<p>${esc(c.body)}</p></li>`).join("")}
+              </ul>
+            </article>` : ""}
+        </div>
+      </section>
       ${(thread.relatedDrops || []).length ? `
         <section class="section compact">
           <div class="container panel">
