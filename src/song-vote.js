@@ -67,6 +67,7 @@
   }
   function paint(counts) {
     const total = counts ? Object.values(counts).reduce((a, b) => a + b, 0) : 0;
+    if (!open && !total) counts = null; // nothing to report once voting is over
     if (counts) tally.textContent = `${total} ${total === 1 ? 'vote' : 'votes'} counted ${open ? 'so far' : 'in total'}.`;
     for (const [id, card] of cards) {
       const mine = choice === id;
@@ -124,7 +125,7 @@
     open = !poll.winner && !(poll.closesAt && Date.now() >= Date.parse(poll.closesAt));
     const won = cards.get(poll.winner);
     if (won) { won.root.classList.add('won'); rule.textContent = `Voting is over. ${won.version.label} won. It's the official single.`; }
-    else if (!open) rule.textContent = 'Voting has closed.';
+    else if (!open) rule.textContent = 'One song, three versions. Voting has closed, but you can still play all three.';
     else if (poll.closesAt) rule.textContent += ` Voting closes ${new Date(poll.closesAt).toLocaleString([], { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })}.`;
     paint();
     section.hidden = false;
