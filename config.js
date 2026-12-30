@@ -43,7 +43,7 @@
     tiktokUrl: "https://www.tiktok.com/@ihocaihagofficial",
     threadsUrl: "https://www.threads.net/@ihocaihag",
     youtubeUrl: "https://youtube.com/@imhighoncrackandihaveagun",
-    xUrl: "https://x.com/comradejizzy",
+    xUrl: "https://x.com/ihocaihag",
     patreonUrl: "https://www.patreon.com/IMHIGHONCRACKANDIHAVEAGUN",
     spotifyUrl: "https://open.spotify.com/artist/7GUAmAkkpLLESm0Fig1NWZ",
     appleMusicUrl: "https://music.apple.com/search?term=IHOCAIHAG",

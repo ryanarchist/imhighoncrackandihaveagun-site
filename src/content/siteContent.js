@@ -417,7 +417,7 @@
       tiktok: "https://tiktok.com/@ihocaihagofficial",
       threads: "https://threads.net/@ihocaihag",
       youtube: "https://youtube.com/@imhighoncrackandihaveagun",
-      x: "https://x.com/comradejizzy",
+      x: "https://x.com/ihocaihag",
       patreon: "https://patreon.com/IMHIGHONCRACKANDIHAVEAGUN",
       discord: "https://discord.gg/64MKTrGGsD",
       spotify: "https://open.spotify.com/artist/7GUAmAkkpLLESm0Fig1NWZ",
